@@ -272,6 +272,7 @@
   "workbench.iconTheme": "symbols",
   "workbench.preferredDarkColorTheme": "Cursor Dark Midnight",
   "workbench.preferredLightColorTheme": "Cursor Light",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
   "workbench.settings.editor": "json",
   "workbench.settings.enableNaturalLanguageSearch": false,
   "workbench.startupEditor": "none",
