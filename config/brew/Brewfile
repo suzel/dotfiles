@@ -53,8 +53,8 @@ cask "obsidian"
 cask "sublime-text"
 
 # Browsers
-cask "ardia-browser/tap/ardia"
-cask "driceroland/tap/search"
+cask "ardia-browser/tap/ardia", trusted: true
+cask "driceroland/tap/search", trusted: true
 cask "firefox"
 cask "google-chrome"
 cask "helium-browser"
