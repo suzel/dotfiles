@@ -181,9 +181,6 @@
   // Markdown
   "markdown.preview.fontFamily": "'Figtree'",
   "markdown.preview.fontSize": 15,
-  "workbench.editorAssociations": {
-    "*.md": "vscode.markdown.preview.editor"
-  },
 
   // NPM
   "npm.scriptExplorerAction": "run",
