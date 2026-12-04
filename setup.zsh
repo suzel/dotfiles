@@ -117,6 +117,7 @@ packages() {
     warn "Some packages failed, re-run: dotfiles packages"
   brew cleanup --prune=all >/dev/null
   brew autoupdate delete >/dev/null
+  mkdir -p ~/Library/LaunchAgents
   brew autoupdate start 03:00 --upgrade --cleanup --ac-only \
     --notify-on-error &>/dev/null
 }
