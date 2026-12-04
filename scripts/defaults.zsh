@@ -146,6 +146,9 @@ defaults write com.apple.dock mru-spaces -bool false
 # Don't group windows by application in Mission Control
 defaults write com.apple.dock expose-group-apps -bool false
 
+# Drag windows from anywhere with ctrl+cmd (for apps without a title bar)
+defaults write NSGlobalDomain NSWindowShouldDragOnGesture -bool true
+
 # =============================================================================
 # Appearance
 # =============================================================================
