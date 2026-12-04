@@ -14,6 +14,27 @@
       "presentation": {
         "focus": true
       }
+    },
+    {
+      "label": "Dotfiles: test in VM",
+      "type": "shell",
+      "command": "./tests/verify.zsh",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "focus": true
+      }
+    },
+    {
+      "label": "Dotfiles: check this Mac",
+      "type": "shell",
+      "command": "./tests/verify.zsh check",
+      "group": "test",
+      "presentation": {
+        "focus": true
+      }
     }
   ]
 }
