@@ -6,7 +6,7 @@
 # Homebrew, packages, configs and macOS defaults.
 # Usage: curl -fsSL https://git.io/suzel-dotfiles | zsh -s (full install)
 #        ./setup.zsh config packages (single steps)
-# Steps: homebrew repo config packages shell github macos
+# Steps: homebrew repo packages config shell github macos
 # =============================================================================
 
 set -euo pipefail
@@ -26,6 +26,7 @@ readonly GH_RAW="https://raw.githubusercontent.com"
 readonly BREW_URL="$GH_RAW/Homebrew/install/HEAD/install.sh"
 readonly CODE_USER="$HOME/Library/Application Support/Code/User"
 readonly FIREFOX="$HOME/Library/Application Support/Firefox/Profiles"
+readonly FF_APP=/Applications/Firefox.app
 readonly FF_POLICIES=/Library/Preferences/org.mozilla.firefox
 
 links=(
@@ -80,9 +81,25 @@ repo() {
   git clone -q "$REPO_URL" "$DOTFILES"
 }
 
+# Opens Firefox once in the background, so a new install gets its profile
+firefox_profile() {
+  local profiles=($FIREFOX/*.default-release(N/))
+  ((${#profiles} == 0)) && [[ -d $FF_APP ]] || return 0
+  info "Creating Firefox profile..."
+  $FF_APP/Contents/MacOS/firefox --headless &>/dev/null &
+  for _ in {1..30}; do
+    profiles=($FIREFOX/*.default-release(N/))
+    ((${#profiles})) && break
+    sleep 1
+  done
+  sleep 2
+  pkill -x firefox || true
+}
+
 # Symlink configs, copy userContent.css
 config() {
   info "Linking config files and scripts..."
+  firefox_profile
   local i src dst f ff=($FIREFOX/*.default-release(N/))
   ((${#ff})) && links+=(
     config/firefox/user.js $ff[1]/user.js
@@ -160,7 +177,7 @@ macos() {
 
 # Run steps
 main() {
-  (($#)) || set -- homebrew repo config packages shell github macos
+  (($#)) || set -- homebrew repo packages config shell github macos
   local step
   for step; do
     ((${+functions[$step]} == 0)) && error "Unknown step: $step" && exit 1

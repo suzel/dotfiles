@@ -35,7 +35,7 @@ readonly FF_POLICIES=/Library/Preferences/org.mozilla.firefox
 readonly TEMPLATES=cirruslabs/macos-image-templates
 readonly VM=dotfiles-test
 readonly INSTALL="curl -fsSL https://git.io/suzel-dotfiles | zsh -s --"
-readonly STEPS="homebrew repo config packages macos"
+readonly STEPS="homebrew repo packages config macos"
 
 failed=0
 
