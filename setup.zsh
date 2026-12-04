@@ -55,6 +55,11 @@ links=(
   config/vscode/settings.json $CODE_USER/settings.json
   config/vscode/keybindings.json $CODE_USER/keybindings.json
   config/vscode/tasks.json $CODE_USER/tasks.json
+
+  # Zed
+  config/zed/settings.json ~/.config/zed/settings.json
+  config/zed/keymap.json ~/.config/zed/keymap.json
+  config/zed/tasks.json ~/.config/zed/tasks.json
 )
 
 # Homebrew + CLT

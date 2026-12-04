@@ -91,6 +91,7 @@ cask "orbstack"
 cask "tablepro"
 cask "utm"
 cask "visual-studio-code"
+cask "zed"
 
 # npm Packages
 npm "@postgrestools/postgrestools"

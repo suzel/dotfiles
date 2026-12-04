@@ -1,0 +1,278 @@
+{
+  // Agent
+  "agent": {
+    "dock": "right"
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry",
+      "default_config_options": {
+        "effort": "medium",
+        "fast": true
+      }
+    }
+  },
+  "edit_predictions": {
+    "provider": "none"
+  },
+
+  // Breadcrumbs
+  "toolbar": {
+    "breadcrumbs": false
+  },
+
+  // Editor
+  "base_keymap": "VSCode",
+  "buffer_font_family": "Ioskeley Mono",
+  "buffer_font_features": {
+    "calt": true,
+    "zero": true
+  },
+  "buffer_font_size": 15,
+  "buffer_font_weight": 500,
+  "buffer_line_height": {
+    "custom": 1.55
+  },
+  "completions": {
+    "words": "disabled"
+  },
+  "current_line_highlight": "none",
+  "format_on_save": "on",
+  "indent_guides": {
+    "enabled": false
+  },
+  "mouse_wheel_zoom": true,
+  "scrollbar": {
+    "show": "never"
+  },
+  "seed_search_query_from_cursor": "selection",
+  "snippet_sort_order": "top",
+  "tab_size": 2,
+
+  // Explorer
+  "project_panel": {
+    "auto_fold_dirs": false,
+    "default_width": 466,
+    "diagnostic_badges": true,
+    "dock": "left",
+    "folder_indicator": "both",
+    "git_status_indicator": true,
+    "indent_guides": {
+      "show": "never"
+    },
+    "indent_size": 8,
+    "scrollbar": {
+      "show": "never"
+    },
+    "sticky_scroll": false
+  },
+
+  // Extensions
+  "auto_install_extensions": {
+    "cursor": true,
+    "docker-compose": true,
+    "dockerfile": true,
+    "emmet": true,
+    "git-firefly": true,
+    "github-actions": true,
+    "html": true,
+    "http": true,
+    "hurl": true,
+    "make": true,
+    "markdownlint": true,
+    "sql": true,
+    "svelte": true,
+    "svelte-snippets": true,
+    "symbols": true,
+    "toml": true,
+    "xml": true
+  },
+
+  // Files
+  "file_scan_exclusions": [
+    "**/.DS_Store",
+    "**/.git",
+    "**/target",
+    "**/node_modules",
+    "**/package-lock.json",
+    "pnpm-lock.yaml",
+    "**/*.js.map",
+    "**/*.lock",
+    ".eslintcache",
+    ".svelte-kit",
+    "build",
+    ".output",
+    ".cloudflare",
+    ".wrangler",
+    "src/cf-worker.d.ts"
+  ],
+  "use_system_path_prompts": false,
+
+  // Language Servers
+  "lsp": {
+    "eslint": {
+      "settings": {
+        "rulesCustomizations": [
+          { "rule": "*", "fixable": true, "severity": "off" }
+        ]
+      }
+    },
+    "rust-analyzer": {
+      "initialization_options": {
+        "cargo": {
+          "targetDir": true
+        },
+        "check": {
+          "command": "clippy"
+        }
+      }
+    },
+    "tailwindcss-language-server": {
+      "settings": {
+        "experimental": {
+          "classRegex": [["clsx\\(([^)]*)\\)", "'([^']*)'"]]
+        }
+      }
+    },
+    "vtsls": {
+      "settings": {
+        "javascript": {
+          "preferences": {
+            "importModuleSpecifier": "non-relative",
+            "preferTypeOnlyAutoImports": true
+          },
+          "updateImportsOnFileMove": {
+            "enabled": "always"
+          }
+        },
+        "typescript": {
+          "preferences": {
+            "autoImportFileExcludePatterns": [
+              "**/node_modules/@types/node/console.d.ts",
+              "**/node_modules/zod/**",
+              "**/node_modules/better-auth/dist/index.d.*ts"
+            ],
+            "autoImportSpecifierExcludeRegexes": [
+              "^drizzle-orm/(mysql|singlestore|gel)-core"
+            ],
+            "importModuleSpecifier": "non-relative",
+            "includePackageJsonAutoImports": "on",
+            "preferTypeOnlyAutoImports": true
+          },
+          "updateImportsOnFileMove": {
+            "enabled": "always"
+          }
+        },
+        "vtsls": {
+          "autoUseWorkspaceTsdk": true
+        }
+      }
+    }
+  },
+
+  // Markdown
+  "markdown_preview": {
+    "font_family": "Figtree",
+    "font_size": 15
+  },
+
+  // Telemetry
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+
+  // Terminal
+  "terminal": {
+    "blinking": "on",
+    "cursor_shape": "bar",
+    "env": {
+      "EDITOR": "zed --wait"
+    },
+    "font_family": "Ioskeley Mono Term",
+    "font_fallbacks": ["Symbols Nerd Font Mono"],
+    "font_features": {
+      "calt": true
+    },
+    "font_size": 19,
+    "shell": {
+      "with_arguments": {
+        "program": "/opt/homebrew/bin/zsh",
+        "args": ["-l"]
+      }
+    }
+  },
+
+  // Workbench
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "icon_theme": "Symbols Icon Theme",
+  "outline_panel": {
+    "dock": "left"
+  },
+  "preview_tabs": {
+    "enabled": false
+  },
+  "tabs": {
+    "file_icons": true,
+    "git_status": true
+  },
+  "theme": "Cursor Dark",
+  "theme_overrides": {
+    "Cursor Dark": {
+      "border.focused": "#00000000"
+    }
+  },
+  "ui_font_family": ".SystemUIFont",
+
+  // Language Overrides
+  "languages": {
+    "JavaScript": {
+      "formatter": [
+        { "code_action": "source.addMissingImports" },
+        { "code_action": "source.organizeImports" },
+        { "code_action": "source.sortImports" },
+        { "code_action": "source.fixAll.eslint" },
+        "prettier"
+      ]
+    },
+    "JSONC": {
+      "prettier": {
+        "trailingComma": "none"
+      }
+    },
+    "Markdown": {
+      "formatter": { "code_action": "source.fixAll.markdownlint" },
+      "show_completions_on_input": false
+    },
+    "Shell Script": {
+      "formatter": {
+        "external": {
+          "command": "shfmt",
+          "arguments": ["--filename", "{buffer_path}"]
+        }
+      }
+    },
+    "Svelte": {
+      "formatter": [
+        { "code_action": "source.organizeImports" },
+        { "code_action": "source.fixAll.eslint" },
+        "prettier"
+      ],
+      "language_servers": ["svelte-language-server", "eslint", "..."]
+    },
+    "TypeScript": {
+      "formatter": [
+        { "code_action": "source.addMissingImports" },
+        { "code_action": "source.organizeImports" },
+        { "code_action": "source.sortImports" },
+        { "code_action": "source.fixAll.eslint" },
+        "prettier"
+      ]
+    }
+  }
+}

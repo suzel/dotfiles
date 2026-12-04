@@ -1,0 +1,92 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-4": "workspace::CopyRelativePath",
+      "ctrl-shift-up": [
+        "zed::IncreaseBufferFontSize",
+        { "persist": false }
+      ],
+      "ctrl-shift-down": [
+        "zed::DecreaseBufferFontSize",
+        { "persist": false }
+      ],
+      "ctrl-shift-delete": [
+        "zed::ResetBufferFontSize",
+        { "persist": false }
+      ],
+      "cmd-,": "zed::OpenSettingsFile",
+      "alt-cmd-,": "zed::OpenSettings",
+      "f16": "workspace::ToggleLeftDock",
+      "f17": [
+        "action::Sequence",
+        ["pane::SplitRight", "workspace::NewCenterTerminal"]
+      ],
+      "f19": "workspace::ToggleRightDock"
+    }
+  },
+  {
+    "context": "Editor && mode == full",
+    "bindings": {
+      "cmd-d": "editor::DuplicateLineDown",
+      "alt-shift-down": null,
+      "cmd-shift-l": "editor::Format",
+      "cmd-right": [
+        "action::Sequence",
+        ["editor::SplitSelectionIntoLines", "editor::MoveToEndOfLine"]
+      ],
+      "cmd-enter": [
+        "task::Spawn",
+        { "task_name": "Terminal: run selection" }
+      ],
+      "cmd-m cmd-i": "editor::SelectSmallerSyntaxNode",
+      "cmd-m cmd-o": "editor::SelectLargerSyntaxNode",
+      "shift-alt-cmd-r": [
+        "action::Sequence",
+        ["pane::RevealInProjectPanel", "project_panel::Rename"]
+      ],
+      "shift-alt-cmd-backspace": [
+        "action::Sequence",
+        [
+          "pane::RevealInProjectPanel",
+          ["project_panel::Trash", { "skip_prompt": false }]
+        ]
+      ]
+    }
+  },
+  {
+    "context": "Editor && extension == md",
+    "bindings": {
+      "cmd-e": "markdown::OpenPreview"
+    }
+  },
+  {
+    "context": "MarkdownPreview",
+    "bindings": {
+      "cmd-e": "markdown::CloseAndReturnToEditor"
+    }
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "cmd-n": "project_panel::NewFile",
+      "shift-cmd-n": "project_panel::NewDirectory"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "shift-enter": ["terminal::SendText", "\u001b\r"],
+      "cmd-n": "workspace::NewTerminal",
+      "ctrl-1": ["pane::ActivateItem", 0],
+      "ctrl-2": ["pane::ActivateItem", 1],
+      "ctrl-3": ["pane::ActivateItem", 2],
+      "ctrl-4": ["pane::ActivateItem", 3],
+      "ctrl-5": ["pane::ActivateItem", 4],
+      "ctrl-6": ["pane::ActivateItem", 5],
+      "ctrl-7": ["pane::ActivateItem", 6],
+      "ctrl-8": ["pane::ActivateItem", 7],
+      "ctrl-9": ["pane::ActivateItem", 8]
+    }
+  }
+]

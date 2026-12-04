@@ -1,0 +1,18 @@
+[
+  {
+    "label": "GitHub: browse",
+    "command": "gh browse",
+    "reveal": "never",
+    "hide": "always"
+  },
+  {
+    "label": "Terminal: run selection",
+    "command": "zsh",
+    "args": ["-eic", "$ZED_SELECTED_TEXT"],
+    "use_new_terminal": true,
+    "allow_concurrent_runs": true,
+    "show_command": false,
+    "show_summary": false,
+    "hide": "on_success"
+  }
+]
