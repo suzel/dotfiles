@@ -16,3 +16,5 @@
   special-case code for test inputs just to make it pass. Change a test only when the task changes
   the behavior it checks or it is shown to be wrong, and say why.
 - Create and edit files with Write/Edit, not Bash (`sed -i`, `>`, heredoc).
+- When you need facts from long files or many files, not their exact text, ask the bulk-reader
+  agent instead of reading them; read the exact lines yourself before an edit.

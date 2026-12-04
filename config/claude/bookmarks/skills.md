@@ -1,0 +1,21 @@
+# Skills
+
+- [modern-web-guidance](https://github.com/googlechrome/modern-web-guidance): Web platform best practices and browser compatibility data that steer coding agents toward modern APIs; installed with an `npx` wizard or used through a CLI.
+- [100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill): The `/100x` skill splits a request into small blocks, verifies each one formally, has a second AI model review the work, and delivers a report with screenshots and test results.
+- [diagram-design](https://github.com/cathrynlavery/diagram-design): Generates 54 types of editorial-style diagrams as single self-contained HTML/SVG files from a plain-language request; can match a site's brand and redraw Mermaid, draw.io, Excalidraw or PlantUML files.
+- [Impeccable](https://github.com/pbakaus/impeccable): Select a section on a page, have the agent fix it, and compare the before and after.
+- [Taste Skill](https://github.com/Leonxlnx/taste-skill): Reads the design language of an unfinished project and continues it in the same style.
+- [Hallmark](https://github.com/Nutlope/hallmark): 50 ready-made themes, adaptable to your own typography and colors.
+- [Site Clone](https://github.com/cth9191/site-clone): Works out technically how a site you like was built.
+- [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md): Brands' design rules in a single file each (getdesign.md).
+- [React Bits](https://github.com/DavidHDev/react-bits): Animated React components, backgrounds and UI pieces.
+- [Oil Motion](https://github.com/oil-oil/oil-motion): Turns videos and images into animations driven by scroll, drag and motion.
+- [Animate](https://github.com/cth9191/animate): Plans a motion video in code and exports it as MP4.
+- [AnyMachine](https://github.com/apekshik/anymachine): Builds an interlinked, working mechanism in Blender from a reference image.
+- [Blender to Web](https://github.com/cth9191/blender-to-web): Brings a Blender model into a web project with Three.js.
+- [Blueprint](https://github.com/Nyxera0x/blueprint): Turns a house plan drawn on paper into a 3D house in Blender.
+- [Awwwards + Jury](https://github.com/juliobsz/skills): `/awwwards` and `/jury` score your site like an Awwwards jury.
+- [HyperFrames](https://github.com/heygen-com/hyperframes): HeyGen's open-source video editor: write a video as HTML and render it to MP4, from Claude Code, Codex or its free Studio app.
+- [watch](https://github.com/bradautomates/claude-video): The `/watch` command lets Claude watch a video: it downloads it, extracts frames, transcribes the audio and hands all of it to Claude.
+- [agent-skills](https://github.com/addyosmani/agent-skills): Addy Osmani's production-grade engineering skills for AI coding agents.
+- [Humanizer](https://github.com/blader/humanizer): A skill that removes the signs of AI-generated writing from text. Already installed as the `humanizer` plugin.

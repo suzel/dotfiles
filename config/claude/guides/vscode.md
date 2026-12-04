@@ -2,14 +2,14 @@
 
 ## Snippets
 
-Snippets live in the generators of ~/Projects/hygen-templates, one `*.code-snippets.ejs.t`
-template per area, and are written into each project's .vscode/. The global snippets folder
+Snippets live in the @suzel/sv add-on (~/Projects/suzel-sv/features/), one
+`*.code-snippets.ejs` template per area, and are written into each project's .vscode/. The global snippets folder
 (~/Library/Application Support/Code/User/snippets/) stays empty.
 
 ### Before adding a snippet
 
 - Grep the snippet templates for each prefix and the name you plan to use, e.g.
-  `grep -rn '"kit::page"' ~/Projects/hygen-templates --include='*.code-snippets.ejs.t'`. If either
+  `grep -rn '"kit::page"' ~/Projects/suzel-sv/features --include='*.code-snippets.ejs'`. If either
   is taken, pick another.
 
 ### Naming

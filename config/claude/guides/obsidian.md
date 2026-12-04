@@ -6,6 +6,7 @@
 - Use a plugin's syntax only if `.obsidian/core-plugins.json` or `community-plugins.json`
   enables it.
 - Time-ordered flows are Mermaid diagrams in a note, not canvases: Obsidian lays them out.
+- Use the tags `#todo`, `#important`, `#research`, `#idea` and `#done`: they have colors.
 
 ## Canvas
 

@@ -1,23 +1,30 @@
 {
   "env": {
-    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "true",
-    "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "true",
     "CLAUDE_CODE_ENABLE_TASKS": "true",
     "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "true",
-    "CLAUDE_CODE_NO_FLICKER": "true",
+    "ENABLE_LSP_TOOL": "true",
+    "ENABLE_TOOL_SEARCH": "true",
+    "MAX_MCP_OUTPUT_TOKENS": "19999",
+    "USE_BUILTIN_RIPGREP": "false",
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "true",
+    "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "true",
     "DISABLE_COMPACT": "false",
     "DISABLE_ERROR_REPORTING": "true",
     "DISABLE_INSTALLATION_CHECKS": "true",
-    "ENABLE_LSP_TOOL": "true",
-    "ENABLE_TOOL_SEARCH": "true",
     "FORCE_AUTOUPDATE_PLUGINS": "true",
-    "MAX_MCP_OUTPUT_TOKENS": "19999",
-    "USE_BUILTIN_RIPGREP": "false"
+    "CLAUDE_CODE_NO_FLICKER": "true"
   },
-  "attribution": {
-    "commit": "",
-    "pr": ""
+  "model": "opus",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "high"
+    }
   },
+  "alwaysThinkingEnabled": true,
+  "showThinkingSummaries": true,
   "permissions": {
     "allow": [
       "Bash(mkdir:*)",
@@ -51,16 +58,17 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
-  "disableClaudeAiConnectors": true,
-  "disableBundledSkills": true,
+  "skipDangerousModePermissionPrompt": true,
+  "autoMemoryEnabled": false,
+  "autoDreamEnabled": false,
+  "autoCompactEnabled": false,
   "enabledPlugins": {
     "cc-plugin-agents-md@builtin": false,
     "cc-plugin-plugin-authoring@builtin": false,
     "rust-analyzer-lsp@claude-plugins-official": false,
     "svelte@svelte": false,
-    "humanizer@humanizer": true,
-    "typescript-lsp@claude-plugins-official": true
+    "humanizer@humanizer": false,
+    "typescript-lsp@claude-plugins-official": false
   },
   "extraKnownMarketplaces": {
     "humanizer": {
@@ -68,28 +76,26 @@
         "source": "github",
         "repo": "blader/humanizer"
       }
+    },
+    "svelte": {
+      "source": {
+        "source": "github",
+        "repo": "sveltejs/ai-tools"
+      }
     }
   },
+  "disableBundledSkills": true,
+  "disableClaudeAiConnectors": true,
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "theme": "dark-ansi",
   "outputStyle": "default",
   "viewMode": "default",
-  "spinnerTipsEnabled": false,
-  "alwaysThinkingEnabled": true,
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "medium"
-    },
-    "claude-sonnet-5-5": {
-      "effortLevel": "high"
-    }
-  },
   "prefersReducedMotion": true,
-  "autoMemoryEnabled": false,
-  "autoDreamEnabled": false,
-  "showThinkingSummaries": true,
-  "skipDangerousModePermissionPrompt": true,
-  "theme": "dark-ansi",
-  "preferredNotifChannel": "auto",
-  "autoCompactEnabled": false,
+  "spinnerTipsEnabled": false,
   "showTurnDuration": true,
-  "terminalProgressBarEnabled": true
+  "terminalProgressBarEnabled": true,
+  "preferredNotifChannel": "auto"
 }
