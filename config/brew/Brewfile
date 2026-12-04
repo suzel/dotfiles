@@ -1,7 +1,5 @@
 # Taps
-tap "ardia-browser/tap"
 tap "domt4/autoupdate", trusted: true
-tap "driceroland/tap"
 
 # Fonts
 cask "font-figtree"
@@ -49,6 +47,7 @@ brew "zsh-completions"
 brew "zsh-fast-syntax-highlighting"
 
 # Productivity
+cask "blender"
 cask "handy"
 cask "obsidian"
 cask "sublime-text"
@@ -102,7 +101,6 @@ npm "agent-browser"
 npm "cf"
 npm "ejs"
 npm "gitpick"
-npm "hygen"
 npm "ios-deploy"
 npm "npm-check-updates"
 npm "svelte-language-server"
