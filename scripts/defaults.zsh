@@ -31,18 +31,33 @@ quit_terminal() {
 # Sets a Pro profile key
 pro() { plutil -replace "Window Settings.Pro.$1" -$2 $3 "$tp"; }
 
-# Adds an app to the Dock once, spacer first if $2 is spacer
+# Adds an app to the Dock once, spacer first if $2 is spacer.
+# With "before <name>", puts it right before that app, moving it if needed.
 dock_app() {
   local dock=$(defaults read com.apple.dock persistent-apps)
+  local url="file://${1// /%20}/"
+  local tile="<dict>
+    <key>tile-data</key><dict><key>file-data</key><dict>
+    <key>_CFURLString</key><string>$url</string>
+    <key>_CFURLStringType</key><integer>15</integer></dict></dict></dict>"
   [[ -d $1 ]] || return 0
+  if [[ ${2-} == before ]]; then
+    local apps=(${(f)"$(awk -F'"' '/"_CFURLString" =/ {print $4}' <<<$dock)"})
+    local from=${apps[(I)$url]} others=(${apps:#$url})
+    local to=${others[(i)*/$3.app/]}
+    ((to <= ${#others})) && [[ ${apps[to]} != $url ]] || return 0
+    local plist=$(mktemp)
+    defaults export com.apple.dock $plist
+    ((from)) && plutil -remove persistent-apps.$((from - 1)) $plist
+    plutil -insert persistent-apps.$((to - 1)) -xml "$tile" $plist
+    defaults import com.apple.dock $plist && rm -f -- $plist
+    return
+  fi
   [[ $dock == *"$1"* || $dock == *"${1// /%20}"* ]] && return
   [[ ${2-} == spacer ]] && defaults write com.apple.dock persistent-apps \
     -array-add '<dict><key>tile-type</key>
     <string>small-spacer-tile</string></dict>'
-  defaults write com.apple.dock persistent-apps -array-add "<dict>
-    <key>tile-data</key><dict><key>file-data</key><dict>
-    <key>_CFURLString</key><string>$1</string>
-    <key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>"
+  defaults write com.apple.dock persistent-apps -array-add "$tile"
 }
 
 # Close System Settings to prevent it from overriding changes
@@ -198,7 +213,9 @@ defaults write com.apple.dock showhidden -bool true
 defaults write com.apple.dock wvous-br-corner -int 1
 defaults write com.apple.dock wvous-br-modifier -int 0
 
-# Apps after macOS's own, with a small gap before Xcode
+# Phone before FaceTime (macOS puts it after), then apps after macOS's own,
+# with a small gap before Xcode
+dock_app /System/Applications/Phone.app before FaceTime
 dock_app /Applications/Obsidian.app
 dock_app /Applications/Xcode.app spacer
 dock_app "/Applications/Visual Studio Code.app"
