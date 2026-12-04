@@ -55,9 +55,9 @@
   "editor.mouseWheelZoom": true,
   "editor.pasteAs.preferences": [ "text.updateImports" ],
   "editor.quickSuggestions": {
+    "comments": "off",
     "other": "on",
-    "strings": "on",
-    "comments": "off"
+    "strings": "on"
   },
   "editor.quickSuggestionsDelay": 0,
   "editor.renderLineHighlight": "none",
@@ -237,10 +237,12 @@
 
   // Window
   "window.autoDetectColorScheme": true,
+  "window.commandCenter": false,
   "window.density.layout": "compact",
 
   // Workbench
   "workbench.activityBar.compact": true,
+  "workbench.activityBar.location": "top",
   "workbench.browser.openLocalhostLinks": true,
   "workbench.browser.showInTitleBar": true,
   "workbench.colorCustomizations": {
@@ -279,9 +281,6 @@
   "workbench.tree.enableStickyScroll": false,
 
   // Language Overrides
-  "[html][javascript][json][jsonc][typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
   "[jsonc]": {
     "prettier.trailingComma": "none"
   },
@@ -291,7 +290,6 @@
       "source.fixAll.markdownlint": "explicit"
     },
     "editor.defaultFormatter": "DavidAnson.vscode-markdownlint",
-    "editor.formatOnSave": true,
     "editor.quickSuggestions": {
       "comments": "off",
       "other": "off",
@@ -309,14 +307,12 @@
     "editor.defaultFormatter": "rust-lang.rust-analyzer"
   },
   "[shellscript]": {
-    "editor.defaultFormatter": "mkhl.shfmt",
-    "editor.formatOnSave": true
+    "editor.defaultFormatter": "mkhl.shfmt"
   },
   "[svelte]": {
     "editor.defaultFormatter": "svelte.svelte-vscode"
   },
   "[toml]": {
     "editor.defaultFormatter": "tamasfe.even-better-toml"
-  },
-  "workbench.activityBar.location": "top"
+  }
 }
