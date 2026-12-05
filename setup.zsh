@@ -28,6 +28,7 @@ readonly CODE_USER="$HOME/Library/Application Support/Code/User"
 readonly FIREFOX="$HOME/Library/Application Support/Firefox/Profiles"
 readonly FF_APP=/Applications/Firefox.app
 readonly FF_POLICIES=/Library/Preferences/org.mozilla.firefox
+readonly PRIVACY=x-apple.systempreferences:com.apple.preference.security
 
 links=(
   # Zsh
@@ -83,6 +84,11 @@ repo() {
 
 # Opens Firefox once in the background, so a new install gets its profile
 firefox_profile() {
+  [[ ! -d $FIREFOX ]] || ls $FIREFOX &>/dev/null || {
+    error "macOS blocks Firefox's data: give this terminal Full Disk Access"
+    open "$PRIVACY?Privacy_AllFiles"
+    exit 1
+  }
   local profiles=($FIREFOX/*.default-release(N/))
   ((${#profiles} == 0)) && [[ -d $FF_APP ]] || return 0
   info "Creating Firefox profile..."
