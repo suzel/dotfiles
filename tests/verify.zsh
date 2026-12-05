@@ -187,7 +187,7 @@ test_vm() {
   info "Installing again (must not fail)..."
   vm $install || fail "Second install failed"
   vm 'eval "$(/opt/homebrew/bin/brew shellenv)"; zsh -s -- check' <$SELF ||
-    ((++failed))
+    ((failed += $?))
   rm -f -- $askpass
   info "VM still running: ssh admin@$ip (password admin)"
   info "Remove it: tart stop $VM && tart delete $VM"
@@ -205,7 +205,7 @@ main() {
   else
     test_vm
   fi
-  ((failed)) && error "$failed checks failed" && exit 1
+  ((failed)) && error "$failed checks failed" && exit $failed
   success "All checks passed"
 }
 
