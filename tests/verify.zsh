@@ -15,8 +15,8 @@
 #   kept as a local VM (<codename>-vanilla), and each test runs on a clone.
 #   Backup: tart export <codename>-vanilla ~/VMs/<codename>-vanilla.tvm
 # - Installs what is on GitHub with the README one-liner. The second run must
-#   not fail. Steps shell and github need a password and a browser: they are
-#   skipped, so the login shell check fails. Try them by hand in the VM.
+#   not fail. Step github needs a browser: it is skipped. Try it by hand in
+#   the VM.
 # - Over SSH nobody can type the sudo password: the VM's admin already has
 #   passwordless sudo, and the test also lets `sudo -v` pass without one.
 # - mas apps need an App Store sign-in, which waits forever in a VM: they are
@@ -35,7 +35,7 @@ readonly FF_POLICIES=/Library/Preferences/org.mozilla.firefox
 readonly TEMPLATES=cirruslabs/macos-image-templates
 readonly VM=dotfiles-test
 readonly INSTALL="curl -fsSL https://git.io/suzel-dotfiles | zsh -s --"
-readonly STEPS="homebrew repo packages config macos"
+readonly STEPS="homebrew repo packages config shell macos"
 
 failed=0
 

@@ -149,7 +149,7 @@ shell() {
   }
   grep -qx $zsh /etc/shells ||
     print -r -- $zsh | sudo tee -a /etc/shells >/dev/null
-  [[ $(dscl . -read ~ UserShell) == *$zsh ]] || chsh -s $zsh </dev/tty
+  [[ $(dscl . -read ~ UserShell) == *$zsh ]] || sudo chsh -s $zsh $USER
 }
 
 # GitHub login, signing key, Keychain
