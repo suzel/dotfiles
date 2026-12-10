@@ -333,8 +333,9 @@ defaults write com.apple.terminal "Startup Window Settings" -string "Pro"
 # Open new tabs in the same working directory
 defaults write com.apple.terminal NewTabWorkingDirectoryBehavior -int 1
 
-# Set font and font size for Pro profile (also creates it on a fresh install)
-osascript -e '
+# Set font and font size for Pro profile (also creates it on a fresh install).
+# Skipped in the test VM: over SSH the Automation prompt waits until timeout.
+[[ ${VM-} == true ]] || osascript -e '
 tell application "Terminal"
     set font name of settings set "Pro" to "JetBrainsMono Nerd Font"
     set font size of settings set "Pro" to 16
