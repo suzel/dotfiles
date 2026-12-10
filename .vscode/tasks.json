@@ -4,34 +4,47 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Dotfiles: setup",
+      // Runs every setup.zsh step on this Mac.
+      "label": "Dotfiles: Setup Mac",
       "type": "shell",
+      "icon": { "id": "desktop-download" },
       "command": "./setup.zsh",
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      },
       "presentation": {
         "focus": true
       }
     },
     {
-      "label": "Dotfiles: test in VM",
+      // Runs setup.zsh with VM=true in a fresh Tart VM.
+      "label": "Dotfiles: Test VM",
       "type": "shell",
-      "command": "./tests/verify.zsh",
+      "icon": { "id": "vm-running" },
+      "options": {
+        "shell": { "executable": "/bin/zsh", "args": [ "-c" ] }
+      },
+      "command": [
+        "vm=dotfiles-test;",
+        "image=ghcr.io/cirruslabs/macos-golden-gate-vanilla:latest;",
+        "export SSH_ASKPASS=$(mktemp) SSH_ASKPASS_REQUIRE=force;",
+        "print '#!/bin/sh\\necho admin' >$SSH_ASKPASS; chmod +x $SSH_ASKPASS;",
+        "s=(ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null);",
+        "tart stop $vm; tart delete $vm;",
+        "tart pull $image --concurrency 16 && tart clone $image $vm || exit;",
+        "tart set $vm --disk-size 150; tart run $vm &!",
+        "ip=$(tart ip $vm --wait 300);",
+        "until $s admin@$ip true 2>/dev/null; do sleep 5; done;",
+        "tar -C ${workspaceFolder} -c . | $s admin@$ip",
+        "  'mkdir -p Projects/dotfiles && tar -C Projects/dotfiles -x' || exit;",
+        "$s admin@$ip 'echo Defaults verifypw=any | sudo tee /etc/sudoers.d/vm;",
+        "  VM=true zsh Projects/dotfiles/setup.zsh",
+        "  homebrew repo packages config shell' || exit;",
+        "$s admin@$ip 'sudo shutdown -r now'; sleep 30;",
+        "until $s admin@$ip true 2>/dev/null; do sleep 5; done; sleep 60;",
+        "$s admin@$ip 'VM=true zsh Projects/dotfiles/setup.zsh homebrew macos'"
+      ],
       "group": {
         "kind": "test",
         "isDefault": true
       },
-      "presentation": {
-        "focus": true
-      }
-    },
-    {
-      "label": "Dotfiles: check this Mac",
-      "type": "shell",
-      "command": "./tests/verify.zsh check",
-      "group": "test",
       "presentation": {
         "focus": true
       }
