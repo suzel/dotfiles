@@ -42,8 +42,8 @@ links=(
   config/git ~/.config/git
 
   # Terminal
-  config/ghostty ~/.config/ghostty
   config/starship/starship.toml ~/.config/starship.toml
+  config/rex/init.lua ~/.config/rex/init.lua
 
   # Claude Code
   config/claude/CLAUDE.md ~/.claude/CLAUDE.md
@@ -175,10 +175,14 @@ github() {
   ssh-add --apple-use-keychain ~/.ssh/id_ed25519 </dev/tty
 }
 
-# macOS defaults
+# macOS defaults, then Rex settings. Rex is unquarantined, or its first open
+# waits for a Gatekeeper prompt.
 macos() {
   info "Applying macOS settings..."
   zsh "$DOTFILES/scripts/defaults.zsh"
+  xattr -drs com.apple.quarantine /Applications/Rex.app
+  open -ga Rex && sleep 5
+  rex -C "$(scutil --get ComputerName)" do apply_settings
 }
 
 # Run steps
