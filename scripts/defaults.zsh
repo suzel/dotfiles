@@ -10,58 +10,17 @@
 
 set -uo pipefail
 
-failed=0
-
-# Log Functions
+# Logging
 info() { echo "\033[0;34mℹ️  $*\033[0m"; }
 warn() { echo "\033[0;33m⚠️  $*\033[0m" >&2; }
 error() { echo "\033[0;31m❌️ $*\033[0m" >&2; }
 success() { echo "\033[0;32m✅ $*\033[0m"; }
 
 # Error trap: report and continue
-TRAPZERR() { error "Error at ${funcfiletrace[1]}" && failed=1; }
-
-# Quits Terminal
-quit_terminal() {
-  osascript -e 'tell application "Terminal" to quit' 2>/dev/null || return 1
-  for _ in {1..50}; do pgrep -xq Terminal && sleep 0.2 || return 0; done
-  return 1
-}
-
-# Sets a Pro profile key
-pro() { plutil -replace "Window Settings.Pro.$1" -$2 $3 "$tp"; }
-
-# Adds an app to the Dock once, spacer first if $2 is spacer.
-# With "before <name>", puts it right before that app, moving it if needed.
-dock_app() {
-  local dock=$(defaults read com.apple.dock persistent-apps)
-  local url="file://${1// /%20}/"
-  local tile="<dict>
-    <key>tile-data</key><dict><key>file-data</key><dict>
-    <key>_CFURLString</key><string>$url</string>
-    <key>_CFURLStringType</key><integer>15</integer></dict></dict></dict>"
-  [[ -d $1 ]] || return 0
-  if [[ ${2-} == before ]]; then
-    local apps=(${(f)"$(awk -F'"' '/"_CFURLString" =/ {print $4}' <<<$dock)"})
-    local from=${apps[(I)$url]} others=(${apps:#$url})
-    local to=${others[(i)*/$3.app/]}
-    ((to <= ${#others})) && [[ ${apps[to]} != $url ]] || return 0
-    local plist=$(mktemp)
-    defaults export com.apple.dock $plist
-    ((from)) && plutil -remove persistent-apps.$((from - 1)) $plist
-    plutil -insert persistent-apps.$((to - 1)) -xml "$tile" $plist
-    defaults import com.apple.dock $plist && rm -f -- $plist
-    return
-  fi
-  [[ $dock == *"$1"* || $dock == *"${1// /%20}"* ]] && return
-  [[ ${2-} == spacer ]] && defaults write com.apple.dock persistent-apps \
-    -array-add '<dict><key>tile-type</key>
-    <string>small-spacer-tile</string></dict>'
-  defaults write com.apple.dock persistent-apps -array-add "$tile"
-}
+TRAPZERR() { error "Error at ${funcfiletrace[1]}"; }
 
 # Close System Settings to prevent it from overriding changes
-osascript -e 'tell application "System Settings" to quit' 2>/dev/null
+killall "System Settings" 2>/dev/null || true
 
 # =============================================================================
 # Finder
@@ -213,13 +172,51 @@ defaults write com.apple.dock showhidden -bool true
 defaults write com.apple.dock wvous-br-corner -int 1
 defaults write com.apple.dock wvous-br-modifier -int 0
 
-# Phone before FaceTime (macOS puts it after), then apps after macOS's own,
-# with a small gap before Xcode
-dock_app /System/Applications/Phone.app before FaceTime
+# Add or remove Dock app
+dock_app() {
+  local dock=$(defaults read com.apple.dock persistent-apps)
+  local url="file://${1// /%20}/"
+  local tile="<dict>
+    <key>tile-data</key><dict><key>file-data</key><dict>
+    <key>_CFURLString</key><string>$url</string>
+    <key>_CFURLStringType</key><integer>15</integer></dict></dict></dict>"
+  [[ -d $1 ]] || return 0
+  if [[ ${2-} == (before|remove) ]]; then
+    local apps=(${(f)"$(awk -F'"' '/"_CFURLString" =/ {print $4}' <<<$dock)"})
+    local from=${apps[(I)$url]} others=(${apps:#$url})
+    local to=${others[(i)*/${${3-}// /%20}.app/]}
+    [[ $2 == remove ]] && ((! from)) && return
+    [[ $2 == before ]] && { ((to <= ${#others})) &&
+      [[ ${apps[to]} != $url ]] || return 0; }
+    local plist=$(mktemp)
+    defaults export com.apple.dock $plist
+    ((from)) && plutil -remove persistent-apps.$((from - 1)) $plist
+    [[ $2 == before ]] &&
+      plutil -insert persistent-apps.$((to - 1)) -xml "$tile" $plist
+    defaults import com.apple.dock $plist && rm -f -- $plist
+    return
+  fi
+  [[ $dock == *"$1"* || $dock == *"${1// /%20}"* ]] && return
+  [[ ${2-} == spacer ]] && defaults write com.apple.dock persistent-apps \
+    -array-add '<dict><key>tile-type</key>
+    <string>small-spacer-tile</string></dict>'
+  defaults write com.apple.dock persistent-apps -array-add "$tile"
+}
+
+# Dock apps in order
+dock_app /System/Applications/Phone.app before Messages
+dock_app /System/Applications/FaceTime.app before Mail
+dock_app /System/Applications/Books.app before TV
+dock_app /System/Applications/Freeform.app before TV
+dock_app /System/Applications/Games.app remove
+dock_app /Applications/Keynote.app before "App Store"
+dock_app /Applications/Numbers.app before "App Store"
+dock_app /Applications/Pages.app before "App Store"
+dock_app /System/Applications/Home.app
+dock_app /System/Applications/Shortcuts.app
 dock_app /Applications/Obsidian.app
 dock_app /Applications/Xcode.app spacer
 dock_app "/Applications/Visual Studio Code.app"
-dock_app /Applications/Firefox.app
 
 # =============================================================================
 # Keyboard
@@ -311,72 +308,6 @@ defaults write com.apple.ActivityMonitor SortDirection -int 0
 defaults write NSGlobalDomain NSWindowResizeTime -float 0.1
 
 # =============================================================================
-# Terminal.app
-# =============================================================================
-
-# Use UTF-8 encoding by default
-defaults write com.apple.terminal StringEncodings -array 4
-
-# Don't restore windows when re-opening Terminal
-defaults write com.apple.terminal NSQuitAlwaysKeepsWindows -bool false
-
-# Focus follows mouse
-defaults write com.apple.terminal FocusFollowsMouse -bool true
-
-# Hide line marks
-defaults write com.apple.terminal ShowLineMarks -bool false
-
-# Use Pro theme as default
-defaults write com.apple.terminal "Default Window Settings" -string "Pro"
-defaults write com.apple.terminal "Startup Window Settings" -string "Pro"
-
-# Open new tabs in the same working directory
-defaults write com.apple.terminal NewTabWorkingDirectoryBehavior -int 1
-
-# Set font and font size for Pro profile (also creates it on a fresh install).
-# Skipped in the test VM: over SSH the Automation prompt waits until timeout.
-[[ ${VM-} == true ]] || osascript -e '
-tell application "Terminal"
-    set font name of settings set "Pro" to "JetBrainsMono Nerd Font"
-    set font size of settings set "Pro" to 16
-end tell'
-
-# Profile settings live under "Window Settings" → Pro, not at the top level.
-# Terminal must be closed, or it writes its in-memory profile back over them.
-if [[ ${TERM_PROGRAM-} == Apple_Terminal ]]; then
-  warn "Inside Terminal.app: Pro profile skipped, rerun from another terminal."
-elif ! quit_terminal; then
-  warn "Terminal did not quit: Pro profile skipped, close it and rerun."
-elif tp=$(mktemp) && ! defaults export com.apple.Terminal "$tp"; then
-  error "Terminal prefs export failed: Pro profile skipped."
-  rm -f -- "$tp"
-  failed=1
-else
-
-  # Scroll-back buffer size
-  pro ShouldLimitScrollback bool true
-  pro ScrollbackLines integer 100000
-
-  # Disable audible bell, use visual bell instead
-  pro Bell bool false
-  pro VisualBell bool true
-  pro VisualBellOnlyWhenMuted bool false
-
-  # Close window when the shell exits cleanly
-  pro shellExitAction integer 1
-
-  # Don't render bold text as bright colors
-  pro UseBrightBold bool false
-
-  # Show active process and working directory in window title
-  pro ShowActiveProcessInTitle bool true
-  pro ShowRepresentedURLInTitle bool true
-
-  defaults import com.apple.Terminal "$tp" || warn "Pro profile import failed."
-  rm -f -- "$tp"
-fi
-
-# =============================================================================
 # Restart affected services
 # =============================================================================
 
@@ -385,5 +316,4 @@ killall Dock 2>/dev/null || true
 killall SystemUIServer 2>/dev/null || true
 
 info "Log out for Dark Mode, relaunch apps for window shortcuts."
-((failed)) && warn "Some macOS defaults failed, see errors above." ||
-  success "macOS user defaults applied successfully."
+info "Done. Check for errors above."
