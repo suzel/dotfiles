@@ -9,10 +9,8 @@ guides already in context.
 - Rust code and crates → rust.md
 - Svelte components, SvelteKit routes, load functions, form actions, hooks → svelte.md
 - HTML, CSS, UI design → frontend.md
-- REST APIs, designing or changing endpoints → api.md
-- HTTP scenarios, writing or running them → http.md
-- GitHub Actions workflows → ci.md
-- Dockerfiles → docker.md
+- REST APIs, endpoints, HTTP scenarios → api.md
+- GitHub Actions workflows, Dockerfiles → devops.md
 - VS Code snippets → vscode.md
 - Obsidian notes and canvases → obsidian.md
 

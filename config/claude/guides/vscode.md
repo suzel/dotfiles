@@ -2,56 +2,40 @@
 
 ## Snippets
 
-Snippets live in the @suzel/sv add-on (~/Projects/suzel-sv/features/), one
-`*.code-snippets.ejs` template per area, and are written into each project's .vscode/. The global snippets folder
-(~/Library/Application Support/Code/User/snippets/) stays empty.
+- Snippets live in `*.code-snippets.ejs` templates in ~/Projects/suzel-sv/features/ and are
+  written into each project's .vscode/. The global snippets folder stays empty.
+- Prefix `area::name` (`kit::load`), name `Area Thing` (`Kit Load`). Grep the templates before
+  adding one: prefixes and names must be unique.
+- Key order: `scope`, `prefix`, other fields, `body`. Always set `scope` and a one-line
+  `description`.
+- A template for a fixed file name sets `isFileTemplate: true` and `include` to that name.
+- Body code follows its language's guide, but GitHub Actions stay on version tags (`@v7`).
+- Every path, package or URL a body refers to must exist.
+- Indent with `\t`. Text built by a `${VAR/regex/format/}` transform gets 2 spaces instead.
+- Escape a literal `$` as `\\$`, e.g. `\\$state`, or VS Code reads it as a variable.
+- Number tab stops in fill order and end with `$0`. Offer known values as `${1|a,b|}`; derive a
+  repeated name with a transform instead of asking twice.
+- Steps after inserting go in short `TODO:` comments. Comments are English, one line.
+- After changes, check each file still parses as JSON with comments.
 
-### Before adding a snippet
+## Tasks
 
-- Grep the snippet templates for each prefix and the name you plan to use, e.g.
-  `grep -rn '"kit::page"' ~/Projects/suzel-sv/features --include='*.code-snippets.ejs'`. If either
-  is taken, pick another.
+- A `command` array runs as one line joined by spaces: end each statement with `;`.
+- Set zsh with `"shell": { "executable": "/bin/zsh", "args": ["-c"] }`.
+- Fixed values go in `options.env`. Its entries can't refer to each other.
+- Variables such as `${workspaceFolder}` work only in `command`, `args` and `options`.
 
-### Naming
+## Settings
 
-- Prefix: `area::name`, lowercase, e.g. `kit::load`, `github::deploy.yml`. Reuse an existing area
-  before adding one. A short alias may follow as a second prefix: `["col::date", "date"]`.
-- Name: `Area Thing`, e.g. `Kit Load`. A file template may use its file name, e.g. `CLAUDE.md`.
-- Prefixes, aliases included, are unique per scope, and names are unique across files.
+- User settings, keybindings, tasks and argv.json live in the dotfiles at config/vscode/,
+  linked into place: edit them there.
+- A setting only one project needs goes in its .vscode/settings.json.
+- Keep settings.json's layout: settings grouped by prefix under a `// Area` comment, groups and
+  keys in alphabetical order, a blank line between groups, `[language]` overrides last under
+  `// Language Overrides`.
 
-### Fields
+## Extensions
 
-- Key order: `scope`, `prefix`, the other fields, then `body` last.
-- Always set `scope`. Without it the snippet shows in every language.
-- Give every snippet a one-line `description` of what it inserts.
-- A file template for a fixed file name sets `isFileTemplate: true` and `include` to that name,
-  e.g. `compose.yaml`, `+page.svelte`. Add `exclude` for paths that must not get the template.
-
-### Body
-
-- Code in a body follows the guide for its language (see the list in CLAUDE.md).
-- Exception: GitHub Actions in snippets stay on version tags (`@v7`), not commit SHAs.
-- Every path, workflow, package or URL the body refers to must exist.
-- Indent with `\t`. VS Code inserts it as the editor's indentation, 2 spaces in my projects.
-- Text built by a `${VAR/regex/format/}` transform is not re-indented: indent it with 2 spaces.
-- In a format, `${n:+text}` prints only when group n matched; `${n:?a:b}` needs both texts, and `a` can't
-  contain `:`.
-- Escape a literal `$` as `\\$`, e.g. `\\$state`, `\\$lib`, `\\${id}`, or VS Code reads it as a
-  variable.
-
-### Placeholders
-
-- Number tab stops in the order the user fills them. End with `$0` where the cursor belongs.
-- Offer a known set of values as a choice: `${1|a,b|}`.
-- Derive a repeated name with a transform, e.g. `${1/(.*)/${1:/pascalcase}/}`, instead of asking
-  for it twice.
-
-### Comments
-
-- Steps the user must take after inserting go in `TODO:` comments, short and actionable.
-- Other comments explain what the generated code can't say, in one short line.
-- Write comments and descriptions in English.
-
-### After changes
-
-- Check that each changed file still parses: JSON with comments and trailing commas.
+- Install with a sorted `vscode "publisher.name"` line in the dotfiles Brewfile, not
+  `code --install-extension`.
+- Extensions a project needs go in its .vscode/extensions.json recommendations.
