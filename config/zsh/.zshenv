@@ -32,4 +32,6 @@ export PNPM_CONFIG_UPDATE_NOTIFIER=false
 export GH_TELEMETRY=false
 
 # Secrets (iCloud)
-set -a; source "$ICLOUD_DIR/Secrets/secrets.env" 2>/dev/null; set +a
+set -a
+source "$ICLOUD_DIR/Secrets/secrets.env" 2>/dev/null
+set +a
