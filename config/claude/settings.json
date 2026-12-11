@@ -1,82 +1,67 @@
 {
   "env": {
-    "CLAUDE_CODE_ENABLE_TASKS": "true",
-    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "true",
-    "ENABLE_LSP_TOOL": "true",
-    "ENABLE_TOOL_SEARCH": "true",
-    "MAX_MCP_OUTPUT_TOKENS": "19999",
-    "USE_BUILTIN_RIPGREP": "false",
     "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "true",
     "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "true",
+    "CLAUDE_CODE_ENABLE_TASKS": "true",
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "true",
+    "CLAUDE_CODE_NO_FLICKER": "true",
     "DISABLE_COMPACT": "false",
     "DISABLE_ERROR_REPORTING": "true",
     "DISABLE_INSTALLATION_CHECKS": "true",
+    "ENABLE_LSP_TOOL": "true",
+    "ENABLE_TOOL_SEARCH": "true",
     "FORCE_AUTOUPDATE_PLUGINS": "true",
-    "CLAUDE_CODE_NO_FLICKER": "true"
+    "MAX_MCP_OUTPUT_TOKENS": "19999",
+    "USE_BUILTIN_RIPGREP": "false"
   },
-  "model": "opus",
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    },
-    "claude-sonnet-5-5": {
-      "effortLevel": "high"
-    }
+  "attribution": {
+    "commit": "",
+    "pr": ""
   },
-  "alwaysThinkingEnabled": true,
-  "showThinkingSummaries": true,
   "permissions": {
     "allow": [
-      "Bash(mkdir:*)",
-      "Bash(ls:*)",
-      "Bash(git:*)",
-      "Bash(mv:*)",
+      "Bash(chmod:*)",
+      "Bash(curl:*)",
+      "Bash(deadcode:*)",
+      "Bash(docker:*)",
       "Bash(echo:*)",
-      "Bash(sed:*)",
-      "Bash(source:*)",
+      "Bash(find:*)",
+      "Bash(git:*)",
+      "Bash(grep:*)",
       "Bash(head:*)",
-      "Bash(tail:*)",
+      "Bash(ls:*)",
+      "Bash(lsof:*)",
+      "Bash(make:*)",
+      "Bash(mkdir:*)",
+      "Bash(mv:*)",
       "Bash(npm:*)",
       "Bash(npx:*)",
       "Bash(pkill:*)",
-      "Bash(touch:*)",
-      "Bash(deadcode:*)",
-      "Bash(sqlite3:*)",
-      "Bash(curl:*)",
-      "Bash(grep:*)",
-      "Bash(rg:*)",
-      "Bash(chmod:*)",
-      "Bash(lsof:*)",
-      "Bash(make:*)",
-      "Bash(PORT=:*)",
-      "Bash(find:*)",
-      "Bash(docker:*)",
       "Bash(poetry:*)",
-      "Bash(python:*)",
+      "Bash(PORT=:*)",
       "Bash(python3:*)",
+      "Bash(python:*)",
+      "Bash(rg:*)",
+      "Bash(sed:*)",
+      "Bash(source:*)",
+      "Bash(sqlite3:*)",
+      "Bash(tail:*)",
+      "Bash(touch:*)",
       "Read(~/.claude/skills/**)"
     ],
     "defaultMode": "auto"
   },
-  "skipDangerousModePermissionPrompt": true,
-  "autoMemoryEnabled": false,
-  "autoDreamEnabled": false,
-  "autoCompactEnabled": false,
+  "model": "opus",
+  "disableClaudeAiConnectors": true,
+  "disableBundledSkills": true,
   "enabledPlugins": {
-    "cc-plugin-agents-md@builtin": false,
+    "cc-plugin-agents-md@builtin": true,
     "cc-plugin-plugin-authoring@builtin": false,
     "rust-analyzer-lsp@claude-plugins-official": false,
     "svelte@svelte": false,
-    "humanizer@humanizer": false,
     "typescript-lsp@claude-plugins-official": false
   },
   "extraKnownMarketplaces": {
-    "humanizer": {
-      "source": {
-        "source": "github",
-        "repo": "blader/humanizer"
-      }
-    },
     "svelte": {
       "source": {
         "source": "github",
@@ -84,18 +69,26 @@
       }
     }
   },
-  "disableBundledSkills": true,
-  "disableClaudeAiConnectors": true,
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  },
-  "theme": "dark-ansi",
   "outputStyle": "default",
   "viewMode": "default",
-  "prefersReducedMotion": true,
   "spinnerTipsEnabled": false,
+  "alwaysThinkingEnabled": true,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "prefersReducedMotion": true,
+  "autoMemoryEnabled": false,
+  "autoDreamEnabled": false,
+  "showThinkingSummaries": true,
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "dark-ansi",
+  "preferredNotifChannel": "auto",
+  "autoCompactEnabled": false,
   "showTurnDuration": true,
-  "terminalProgressBarEnabled": true,
-  "preferredNotifChannel": "auto"
+  "terminalProgressBarEnabled": true
 }
