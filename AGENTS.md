@@ -12,6 +12,7 @@ setup.zsh           # entry point: homebrew repo packages config shell github ma
 config/
 ├── brew/Brewfile   # all packages and apps
 ├── claude/         # Claude Code config and guides, linked to ~/.claude
+│   └── mcp.json    # MCP servers, kept but not set up yet
 └── <tool>/         # one folder per tool, linked by `links` in setup.zsh
 scripts/            # standalone zsh scripts, linked to ~/Scripts
 .vscode/tasks.json  # "Dotfiles: Setup Mac" and "Dotfiles: Test VM" tasks
@@ -53,9 +54,15 @@ What macOS and the tools do that their docs don't say:
   without a terminal.
 - On a new Mac `~/Library/LaunchAgents` does not exist yet, and `brew autoupdate start` fails
   without it.
-- Without Full Disk Access the terminal can't list Firefox's profiles, and a glob there finds
-  nothing silently: stop and ask for access instead of skipping.
-- mas apps need App Store sign-in and Spotlight indexing: skip them when indexing is off.
+- mas apps need App Store sign-in and Spotlight indexing: skip them when indexing is off or
+  in a VM (`sysctl kern.hv_vmm_present` is 1), where the sign-in would wait forever.
+- A downloaded app's first `open` waits for a Gatekeeper prompt: remove the quarantine first
+  with `xattr -drs`. Without `-s`, `-r` fails on broken symlinks inside the bundle.
+- `claude mcp add-json` can't add a server turned off: it starts on in every project.
+- Rex labels its app client with the ComputerName (`scutil --get ComputerName`), not
+  `hostname -s`, which is "192" in the VM. A running Rex keeps its old `init.lua` until it
+  and `rex server` restart. On a busy Mac its client takes more than 5 seconds to connect, so
+  `macos` waits for it in `rex client ls`.
 
 ## Tart
 
@@ -86,4 +93,4 @@ What macOS and the tools do that their docs don't say:
 - [Zsh manual](https://zsh.sourceforge.io/Doc/Release/)
 - [Starship config](https://starship.rs/config/)
 - [Zed config](https://zed.dev/docs/configuring-zed)
-- [Firefox policies](https://mozilla.github.io/policy-templates/)
+- [Rex Lua scripts](https://www.superlogical.com/rex/docs/automate/lua-scripts)
