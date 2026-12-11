@@ -49,6 +49,10 @@
       "command": "uvx",
       "args": [ "--from", "semble[mcp]", "semble" ]
     },
+    "semgrep": {
+      "command": "semgrep",
+      "args": [ "mcp" ]
+    },
     "shadcn": {
       "command": "npx",
       "args": [ "shadcn@latest", "mcp" ]
@@ -56,6 +60,10 @@
     "stripe": {
       "type": "http",
       "url": "https://mcp.stripe.com/"
+    },
+    "trivy": {
+      "command": "trivy",
+      "args": [ "mcp" ]
     },
     "web-fetch": {
       "command": "npx",
