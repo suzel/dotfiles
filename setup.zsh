@@ -139,14 +139,18 @@ github() {
   ssh-add --apple-use-keychain ~/.ssh/id_ed25519 </dev/tty
 }
 
-# macOS defaults, then Rex settings. Rex is unquarantined, or its first open
-# waits for a Gatekeeper prompt.
+# macOS defaults, Rex settings
 macos() {
   info "Applying macOS settings..."
   zsh "$DOTFILES/scripts/defaults.zsh"
   xattr -drs com.apple.quarantine /Applications/Rex.app
-  open -ga Rex && sleep 5
-  rex -C "$(scutil --get ComputerName)" do apply_settings
+  open -ga Rex
+  local name=$(scutil --get ComputerName)
+  for _ in {1..60}; do
+    [[ $(rex client ls) == *"$name"* ]] && break
+    sleep 1
+  done
+  rex -C "$name" do apply_settings
 }
 
 # Run steps
