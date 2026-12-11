@@ -11,6 +11,13 @@
 
 set -euo pipefail
 
+# Constants
+readonly DOTFILES="$HOME/Projects/dotfiles"
+readonly REPO_URL="https://github.com/suzel/dotfiles.git"
+readonly GH_RAW="https://raw.githubusercontent.com"
+readonly BREW_URL="$GH_RAW/Homebrew/install/HEAD/install.sh"
+readonly CODE_USER="$HOME/Library/Application Support/Code/User"
+
 # Logging
 info() { echo "\033[0;34mℹ️  $*\033[0m"; }
 warn() { echo "\033[0;33m⚠️  $*\033[0m" >&2; }
@@ -19,16 +26,6 @@ success() { echo "\033[0;32m✅ $*\033[0m"; }
 
 # Error trap
 TRAPZERR() { error "Error at ${funcfiletrace[1]}" && exit 1; }
-
-readonly DOTFILES="$HOME/Projects/dotfiles"
-readonly REPO_URL="https://github.com/suzel/dotfiles.git"
-readonly GH_RAW="https://raw.githubusercontent.com"
-readonly BREW_URL="$GH_RAW/Homebrew/install/HEAD/install.sh"
-readonly CODE_USER="$HOME/Library/Application Support/Code/User"
-readonly FIREFOX="$HOME/Library/Application Support/Firefox/Profiles"
-readonly FF_APP=/Applications/Firefox.app
-readonly FF_POLICIES=/Library/Preferences/org.mozilla.firefox
-readonly PRIVACY=x-apple.systempreferences:com.apple.preference.security
 
 links=(
   # Zsh
@@ -82,48 +79,16 @@ repo() {
   git clone -q "$REPO_URL" "$DOTFILES"
 }
 
-# Opens Firefox once in the background, so a new install gets its profile
-firefox_profile() {
-  [[ ! -d $FIREFOX ]] || ls $FIREFOX &>/dev/null || {
-    error "macOS blocks Firefox's data: give this terminal Full Disk Access"
-    open "$PRIVACY?Privacy_AllFiles"
-    exit 1
-  }
-  local profiles=($FIREFOX/*.default-release(N/))
-  ((${#profiles} == 0)) && [[ -d $FF_APP ]] || return 0
-  info "Creating Firefox profile..."
-  $FF_APP/Contents/MacOS/firefox --headless &>/dev/null &
-  for _ in {1..30}; do
-    profiles=($FIREFOX/*.default-release(N/))
-    ((${#profiles})) && break
-    sleep 1
-  done
-  sleep 2
-  pkill -x firefox || true
-}
-
-# Symlink configs, copy userContent.css
+# Link configs
 config() {
   info "Linking config files and scripts..."
-  firefox_profile
-  local i src dst f ff=($FIREFOX/*.default-release(N/))
-  ((${#ff})) && links+=(
-    config/firefox/user.js $ff[1]/user.js
-    config/firefox/customKeys.json $ff[1]/customKeys.json
-    config/firefox/chrome/userChrome.css $ff[1]/chrome/userChrome.css
-  )
-  ((${#ff})) && [[ -L $ff[1]/chrome ]] && rm $ff[1]/chrome
-  plutil -extract policies xml1 -o - $DOTFILES/config/firefox/policies.json |
-    sudo defaults import $FF_POLICIES -
-  sudo defaults write $FF_POLICIES EnterprisePoliciesEnabled -bool true
+  local i src dst
   for ((i = 1; i < ${#links}; i += 2)); do
     src=${links[i]} dst=${links[i + 1]}
     mkdir -p "${dst:h}"
     [[ -e $dst && ! -L $dst ]] && rm -rf "$dst"
     ln -sfn "$DOTFILES/$src" "$dst"
   done
-  ((${#ff})) &&
-    cp $DOTFILES/config/firefox/chrome/userContent.css $ff[1]/chrome/
   mkdir -p ~/Scripts
   ln -sf $DOTFILES/scripts/*.zsh ~/Scripts/
   rm -f ~/Scripts/*(N-@) ~/.claude/*(N-@)
