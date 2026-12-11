@@ -3,11 +3,14 @@ tap "domt4/autoupdate", trusted: true
 
 # Fonts
 cask "font-figtree"
+cask "font-geist"
+cask "font-geist-mono"
 cask "font-inter"
 cask "font-ioskeley-mono"
 cask "font-jetbrains-mono"
 cask "font-jetbrains-mono-nerd-font"
 cask "font-nunito"
+cask "font-source-serif-4"
 cask "font-symbols-only-nerd-font"
 
 # System Utilities
@@ -58,6 +61,8 @@ cask "driceroland/tap/search", trusted: true
 cask "firefox"
 cask "google-chrome"
 cask "helium-browser"
+cask "ladybird"
+cask "librewolf"
 
 # Development
 brew "act"
@@ -90,6 +95,8 @@ brew "sccache"
 brew "shfmt"
 brew "sqlx-cli"
 brew "uv"
+
+# Development Apps
 cask "bruno"
 cask "claude-code"
 cask "orbstack"
@@ -126,7 +133,6 @@ vscode "christian-kohler.path-intellisense"
 vscode "ckolkman.vscode-postgres"
 vscode "davidanson.vscode-markdownlint"
 vscode "dbaeumer.vscode-eslint"
-vscode "editorconfig.editorconfig"
 vscode "esbenp.prettier-vscode"
 vscode "evanlong.cursor-themes"
 vscode "fill-labs.dependi"
@@ -134,6 +140,7 @@ vscode "formulahendry.auto-rename-tag"
 vscode "github.vscode-github-actions"
 vscode "github.vscode-pull-request-github"
 vscode "jacobpfeifer.pfeifer-hurl"
+vscode "johnnymorganz.stylua"
 vscode "mhutchie.git-graph"
 vscode "miguelsolorio.symbols"
 vscode "mkhl.shfmt"
