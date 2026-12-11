@@ -24,7 +24,7 @@ warn() { echo "\033[0;33m⚠️  $*\033[0m" >&2; }
 error() { echo "\033[0;31m❌️ $*\033[0m" >&2; }
 success() { echo "\033[0;32m✅ $*\033[0m"; }
 
-# Error trap
+# Error trap: report and exit
 TRAPZERR() { error "Error at ${funcfiletrace[1]}" && exit 1; }
 
 links=(
@@ -92,7 +92,7 @@ config() {
   rm -f ~/Scripts/*(N-@) ~/.claude/*(N-@)
 }
 
-# Brewfile install
+# Install Brewfile packages
 packages() {
   info "Installing Brewfile packages (quiet, may take a while)..."
   local brewfile="$DOTFILES/config/brew/Brewfile"
@@ -109,7 +109,7 @@ packages() {
     --notify-on-error &>/dev/null
 }
 
-# Homebrew zsh as login shell
+# Set login shell
 shell() {
   info "Setting Homebrew zsh as login shell..."
   local zsh=/opt/homebrew/bin/zsh
@@ -122,7 +122,7 @@ shell() {
   [[ $(dscl . -read ~ UserShell) == *$zsh ]] || sudo chsh -s $zsh $USER
 }
 
-# GitHub login, signing key, Keychain
+# GitHub login, signing key
 github() {
   info "Setting up GitHub (approve in the browser)..."
   local scope=admin:ssh_signing_key
