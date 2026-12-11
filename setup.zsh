@@ -46,8 +46,6 @@ links=(
   config/claude/CLAUDE.md ~/.claude/CLAUDE.md
   config/claude/settings.json ~/.claude/settings.json
   config/claude/guides ~/.claude/guides
-  config/claude/skills ~/.claude/skills
-  config/claude/agents ~/.claude/agents
 
   # VS Code
   config/vscode/argv.json ~/.vscode/argv.json
