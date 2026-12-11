@@ -20,10 +20,11 @@ scripts/            # standalone zsh scripts, linked to ~/Scripts
 ## Commands
 
 - Run single setup steps with `./setup.zsh config packages` (never on the host, see Rules).
-- `VM=true` skips App Store (mas) apps, whose sign-in would wait forever.
 - Test in a fresh Tart VM with the VS Code task "Dotfiles: Test VM". It runs every step but
-  `github`, which needs a browser login. It copies the working tree, uncommitted changes
-  included, to `~/Projects/dotfiles` in the VM, so `repo` does not clone from GitHub.
+  `github`, which needs a browser login. It shares the working tree, uncommitted changes
+  included, read-only with `tart run --dir` and links it to `~/Projects/dotfiles` in the VM,
+  so `repo` does not clone from GitHub. Read-only keeps apps in the VM from writing through
+  the config links into this repo.
   It reboots the VM before `macos` and waits a minute after login: fonts installed over SSH
   show up only then, and Rex rejects a font it can't see.
 
@@ -64,8 +65,9 @@ What macOS and the tools do that their docs don't say:
   `tart import ~/VMs/golden-gate-vanilla.tvm <name>` instead of pulling again.
 - Never run `tart delete` on the image or `tart prune` without asking: that deleted it once.
   Deleting the `dotfiles-test` VM is fine, the task recreates it.
-- `tart pull` uses `--concurrency 16`, about twice as fast as the default 4. The network may
-  drop now and then; tart retries on its own, and a stopped pull resumes from `~/.tart/tmp`.
+- `tart clone` pulls a missing image with `--concurrency 16`, about twice as fast as the
+  default 4. The network may drop now and then; tart retries on its own, and a stopped pull
+  resumes from `~/.tart/tmp`.
 
 ## Git
 

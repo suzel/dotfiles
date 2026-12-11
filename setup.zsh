@@ -96,7 +96,8 @@ config() {
 packages() {
   info "Installing Brewfile packages (quiet, may take a while)..."
   local brewfile="$DOTFILES/config/brew/Brewfile"
-  [[ $(mdutil -s /) == *"Indexing enabled"* ]] ||
+  [[ $(mdutil -s /) == *"Indexing enabled"* &&
+    $(sysctl -n kern.hv_vmm_present) == 0 ]] ||
     export HOMEBREW_BUNDLE_MAS_SKIP="$(awk '/^mas / {print $NF}' "$brewfile")"
   local -x HOMEBREW_NO_AUTO_UPDATE=1
   brew bundle -q --file="$brewfile" ||
