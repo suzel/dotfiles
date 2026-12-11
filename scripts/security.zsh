@@ -11,7 +11,7 @@
 
 set -uo pipefail
 
-failed=0
+# Constants
 readonly FW=/usr/libexec/ApplicationFirewall/socketfilterfw
 readonly DAEMONS=/System/Library/LaunchDaemons
 readonly ARD_DIR=/System/Library/CoreServices/RemoteManagement
@@ -24,10 +24,10 @@ readonly LOGIN_PREF=/Library/Preferences/com.apple.loginwindow
 readonly HANDOFF_PREF=com.apple.coreservices.useractivityd
 readonly HOST_NAME=MacBook
 
-# Log Functions
+# Logging
 info() { echo "\033[0;34mℹ️  $*\033[0m"; }
 warn() { echo "\033[0;33m⚠️  $*\033[0m" >&2; }
-error() { echo "\033[0;31m❌️ $*\033[0m" >&2 && failed=1; }
+error() { echo "\033[0;31m❌️ $*\033[0m" >&2; }
 success() { echo "\033[0;32m✅ $*\033[0m"; }
 
 # Error trap: report and continue
@@ -319,16 +319,5 @@ killall SystemUIServer 2>/dev/null || true
 killall Finder 2>/dev/null || true
 killall ControlCenter 2>/dev/null || true
 
-# =============================================================================
-# Manual Steps
-# =============================================================================
-
-info "Checking steps the script can't do..."
-[[ $(systemextensionsctl list 2>/dev/null) == *lulu*'activated enabled'* ]] ||
-  warn "LuLu is not filtering: allow it in Login Items & Extensions"
-[[ $(tmutil destinationinfo 2>&1) != *"No destinations"* ]] ||
-  warn "No Time Machine destination: add an encrypted backup disk"
-
 info "Restart the Mac to apply all network and sharing changes."
-((failed)) && warn "Some security settings failed, see errors above." ||
-  success "macOS security defaults applied successfully."
+info "Done. Check for errors above."
