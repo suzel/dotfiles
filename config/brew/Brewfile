@@ -99,6 +99,7 @@ brew "uv"
 # Development Apps
 cask "bruno"
 cask "claude-code"
+cask "kiri"
 cask "orbstack"
 cask "rex-app"
 cask "tablepro"
