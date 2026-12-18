@@ -36,6 +36,20 @@
 - Version with a `/v1` path prefix. Bump it only for breaking changes and keep the old version
   until its clients have moved.
 
+## Auth
+
+- Browser clients keep the session or refresh token in an `HttpOnly; Secure; SameSite=Lax`
+  cookie, never in localStorage or sessionStorage: any script on the page can read those.
+  Always set `SameSite`: Firefox and Safari don't default to Lax.
+- Serve the frontend and the API from one site (subdomains or a proxy), so the cookie is
+  first-party: browsers block third-party cookies.
+- Requests authenticated by cookie that change state check the `Origin` header against an
+  allowlist: SameSite doesn't stop a sibling subdomain.
+- CORS with credentials lists exact origins, never `*`.
+- Bearer tokens are for non-browser clients: a short-lived access token (about 15 minutes) and
+  a refresh token that rotates on use, stored hashed. A reused refresh token revokes the whole
+  family, after a few seconds' grace for concurrent refreshes. Logout deletes it on the server.
+
 ## HTTP scenarios
 
 Requests and API tests are .http files run with httpyac. Use httpyac syntax; REST Client syntax
