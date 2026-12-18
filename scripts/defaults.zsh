@@ -218,6 +218,33 @@ dock_app /Applications/Obsidian.app
 dock_app /Applications/Xcode.app spacer
 dock_app "/Applications/Visual Studio Code.app"
 
+# Set Dock folders in order: path, sort by, display as, view as
+dock_folders() {
+  local others=$(defaults read com.apple.dock persistent-others 2>/dev/null)
+  local urls=() tiles=() dir sort display view
+  others=$(awk -F'"' '/"_CFURLString" =/ {print $4}' <<<$others)
+  for dir sort display view in "$@"; do
+    mkdir -p -- $dir
+    urls+=("file://$dir/")
+    tiles+=("<dict><key>tile-type</key><string>directory-tile</string>
+      <key>tile-data</key><dict><key>file-data</key><dict>
+      <key>_CFURLString</key><string>file://$dir/</string>
+      <key>_CFURLStringType</key><integer>15</integer></dict>
+      <key>arrangement</key><integer>$sort</integer>
+      <key>displayas</key><integer>$display</integer>
+      <key>showas</key><integer>$view</integer></dict></dict>")
+  done
+  [[ $others == "${(F)urls}" ]] && return
+  defaults write com.apple.dock persistent-others -array $tiles
+}
+
+# Dock folders left of the Trash
+# Sort 1 name, 3 modified. Display 0 stack, 1 folder. View 0 auto, 2 grid
+dock_folders \
+  "${HOME}/Projects" 1 0 0 \
+  "${HOME}/Downloads" 1 0 0 \
+  "${HOME}/Screenshots" 3 1 2
+
 # =============================================================================
 # Keyboard
 # =============================================================================
