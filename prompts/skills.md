@@ -6,6 +6,8 @@
 - [Impeccable](https://github.com/pbakaus/impeccable): Select a section on a page, have the agent fix it, and compare the before and after.
 - [Taste Skill](https://github.com/Leonxlnx/taste-skill): Reads the design language of an unfinished project and continues it in the same style.
 - [Hallmark](https://github.com/Nutlope/hallmark): 50 ready-made themes, adaptable to your own typography and colors.
+- [Unslop](https://github.com/heydamir/unslop): Turns a vibecoded, AI-looking UI into a designed interface.
+- [Oil UI](https://github.com/oil-oil/oil-ui): Explores distinct UI directions, compares them side by side and refines the chosen one against real screenshots; comes with `oil-ux` and `oil-motion-effect`.
 - [Site Clone](https://github.com/cth9191/site-clone): Works out technically how a site you like was built.
 - [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md): Brands' design rules in a single file each (getdesign.md).
 - [React Bits](https://github.com/DavidHDev/react-bits): Animated React components, backgrounds and UI pieces.
