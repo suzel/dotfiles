@@ -11,9 +11,10 @@ with nothing set by hand, and a rerun that changes nothing.
 setup.zsh           # entry point: homebrew repo packages config shell github macos
 config/
 ├── brew/Brewfile   # all packages and apps
-├── claude/         # Claude Code config and guides, linked to ~/.claude
+├── claude/         # Claude Code config, linked to ~/.claude
 │   └── mcp.json    # MCP servers, kept but not set up yet
 └── <tool>/         # one folder per tool, linked by `links` in setup.zsh
+prompts/            # agent guides and skill bookmarks, linked to ~/.claude/guides
 scripts/            # standalone zsh scripts, linked to ~/Scripts
 .vscode/tasks.json  # "Dotfiles: Setup Mac" and "Dotfiles: Test VM" tasks
 ```
@@ -32,7 +33,7 @@ scripts/            # standalone zsh scripts, linked to ~/Scripts
 ## Rules
 
 - macOS only. Zsh, BSD tools, no GNU flags.
-- Follow `config/claude/guides/zsh.md` for zsh scripts.
+- Follow `prompts/zsh.md` for zsh scripts.
 - Keep it minimal: no unrequested options, helpers or abstractions.
 - Scripts must be safe to rerun.
 - A new config file needs a matching entry in `links` in `setup.zsh`.
