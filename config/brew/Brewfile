@@ -92,8 +92,10 @@ brew "python"
 brew "rust-analyzer"
 brew "rustup"
 brew "sccache"
+brew "semgrep"
 brew "shfmt"
 brew "sqlx-cli"
+brew "trivy"
 brew "uv"
 
 # Development Apps
