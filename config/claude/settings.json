@@ -1,6 +1,7 @@
 {
   "env": {
     "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "true",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "true",
     "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "true",
     "CLAUDE_CODE_ENABLE_TASKS": "true",
     "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "true",
@@ -49,17 +50,36 @@
       "Bash(touch:*)",
       "Read(~/.claude/skills/**)"
     ],
+    "deny": [
+      "NotebookEdit",
+      "DesignSync",
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "EnterPlanMode",
+      "ExitPlanMode",
+      "PushNotification",
+      "RemoteTrigger",
+      "ReportFindings",
+      "ScheduleWakeup",
+      "AskUserQuestion"
+    ],
     "defaultMode": "auto"
   },
   "model": "opus",
   "disableClaudeAiConnectors": true,
   "disableBundledSkills": true,
+  "disableWorkflows": true,
+  "disableArtifact": true,
+  "feedbackDrafts": "off",
+  "promptSuggestionEnabled": false,
   "enabledPlugins": {
     "cc-plugin-agents-md@builtin": true,
     "cc-plugin-plugin-authoring@builtin": false,
     "rust-analyzer-lsp@claude-plugins-official": false,
     "svelte@svelte": false,
-    "typescript-lsp@claude-plugins-official": false
+    "typescript-lsp@claude-plugins-official": false,
+    "swift-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "svelte": {
