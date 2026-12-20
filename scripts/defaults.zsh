@@ -293,6 +293,7 @@ shortcuts=(
   "/Window/Move & Resize/Bottom Left" '^~j'
   "/Window/Move & Resize/Bottom Right" '^~k'
   "/Window/Move & Resize/Left & Right" '^~2'
+  "/Window/Move & Resize/Left & Quarters" '^~3'
   "/Window/Move & Resize/Return to Previous Size" $'^~\u232B'
   "/Window/Fill" $'^~\u21A9'
   "/Window/Center" '^~c'
