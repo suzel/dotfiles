@@ -14,7 +14,7 @@
       }
     },
     {
-      // Runs setup.zsh in a fresh Tart VM.
+      // Runs setup.zsh in a Tart VM, reused if it exists or cloned fresh.
       "label": "Dotfiles: Test VM",
       "type": "shell",
       "icon": { "id": "vm-running" },
@@ -30,8 +30,10 @@
       "command": [
         "export SSH_ASKPASS=$(mktemp);",
         "print '#!/bin/sh\\necho admin' >$SSH_ASKPASS; chmod +x $SSH_ASKPASS;",
-        "tart stop $VM; tart clone $IMAGE $VM --concurrency 16 --overwrite;",
-        "tart set $VM --disk-size 150 || exit;",
+        "tart stop $VM;",
+        "[[ ${input:mode} == reuse ]] && tart get $VM >/dev/null 2>&1 ||",
+        "  { tart clone $IMAGE $VM --concurrency 16 --overwrite;",
+        "  tart set $VM --disk-size 150 || exit; };",
         "tart run $VM --dir=dotfiles:${workspaceFolder}:ro &!",
         "s=(ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null",
         "  admin@$(tart ip $VM --wait 300));",
@@ -50,6 +52,15 @@
       "presentation": {
         "focus": true
       }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "mode",
+      "type": "pickString",
+      "description": "Reuse the test VM or clone it fresh?",
+      "options": [ "reuse", "fresh" ],
+      "default": "reuse"
     }
   ]
 }
