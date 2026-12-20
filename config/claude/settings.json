@@ -71,8 +71,6 @@
   "disableBundledSkills": true,
   "disableWorkflows": true,
   "disableArtifact": true,
-  "feedbackDrafts": "off",
-  "promptSuggestionEnabled": false,
   "enabledPlugins": {
     "cc-plugin-agents-md@builtin": true,
     "cc-plugin-plugin-authoring@builtin": false,
@@ -91,6 +89,7 @@
   },
   "outputStyle": "default",
   "viewMode": "default",
+  "feedbackDrafts": "off",
   "spinnerTipsEnabled": false,
   "alwaysThinkingEnabled": true,
   "modelSettings": {
@@ -101,6 +100,7 @@
       "effortLevel": "medium"
     }
   },
+  "promptSuggestionEnabled": false,
   "prefersReducedMotion": true,
   "autoMemoryEnabled": false,
   "autoDreamEnabled": false,
