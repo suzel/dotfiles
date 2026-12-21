@@ -16,6 +16,7 @@
 - [AnyMachine](https://github.com/apekshik/anymachine): Builds an interlinked, working mechanism in Blender from a reference image.
 - [Blender to Web](https://github.com/cth9191/blender-to-web): Brings a Blender model into a web project with Three.js.
 - [Blueprint](https://github.com/Nyxera0x/blueprint): Turns a house plan drawn on paper into a 3D house in Blender.
+- [Blender Skills](https://github.com/arjun988/blender-skills): 95 Blender skills, from modeling and rigging to art styles and Unity, Unreal and Godot export; `blender-director` picks the right ones for a request and works through Blender MCP.
 - [Awwwards + Jury](https://github.com/juliobsz/skills): `/awwwards` and `/jury` score your site like an Awwwards jury.
 - [HyperFrames](https://github.com/heygen-com/hyperframes): HeyGen's open-source video editor: write a video as HTML and render it to MP4, from Claude Code, Codex or its free Studio app.
 - [watch](https://github.com/bradautomates/claude-video): The `/watch` command lets Claude watch a video: it downloads it, extracts frames, transcribes the audio and hands all of it to Claude.
@@ -26,4 +27,9 @@
 - [ego lite](https://github.com/citrolabs/ego-lite): A fast browser for agent automation that shares your logged-in browser state with Claude Code or Codex without getting in your way.
 - [Floorplan](https://github.com/haydenschmitty/floorplan): Reads a codebase and draws an interactive map of it, with a plain-English name for every part, file and web request and every connection between them.
 - [OpenAEO](https://github.com/wespreadjam/openaeo): A skill that audits how ChatGPT, Claude, Gemini, Perplexity and others recommend your product, using only free tools, and ends with a ranked list of fixes.
+- [Claude SEO](https://github.com/AgriciDaniel/claude-seo): The `/seo` plugin audits a site's technical SEO, content, structured data and AI search visibility with parallel agents, and ends with a prioritized action plan.
+- [Marketing Skills](https://github.com/coreyhaines31/marketingskills): Corey Haines's 53 marketing skills, covering conversion optimization, copywriting, SEO, ads, email, pricing and launches.
 - [Briefproof](https://github.com/dmitribogatenkov/briefproof): Quotes and numbers your brief's requirements word for word, turns them into a spec and tickets, then a checker that has seen only the brief runs the project and checks each requirement.
+- [LLM Council](https://github.com/aiwithremy/claude-skills-llm-council): Say "council this" and five subagents with different thinking styles answer a hard decision, review each other anonymously, and a chairman gives the verdict; based on Karpathy's LLM Council.
+- [Agent Reach](https://github.com/Panniantong/Agent-Reach): A read-only CLI that lets an agent search and read YouTube, Reddit, X, LinkedIn, GitHub and Chinese platforms without API fees; login sites reuse your Chrome session, so a secondary account is safer.
+- [Day Trader](https://github.com/Jakeschincariol/day-trader-skill): 11 day trading skills that scan charts, follow news, plan entries and exits, and simulate outcomes on free public data; paper trading by default, and no order goes out without your approval.
