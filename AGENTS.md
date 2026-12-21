@@ -14,7 +14,7 @@ config/
 ├── claude/         # Claude Code config, linked to ~/.claude
 │   └── mcp.json    # MCP servers, kept but not set up yet
 └── <tool>/         # one folder per tool, linked by `links` in setup.zsh
-prompts/            # agent guides and skill bookmarks, linked to ~/.claude/guides
+prompts/            # agent guides, linked to ~/.claude/guides
 scripts/            # standalone zsh scripts, linked to ~/Scripts
 .vscode/tasks.json  # "Dotfiles: Setup Mac" and "Dotfiles: Test VM" tasks
 ```
