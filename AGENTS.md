@@ -9,13 +9,10 @@ with nothing set by hand, and a rerun that changes nothing.
 
 ```text
 setup.zsh           # entry point: homebrew repo packages config shell github macos
-config/
-├── brew/Brewfile   # all packages and apps
-├── claude/         # Claude Code config, linked to ~/.claude
-└── <tool>/         # one folder per tool, linked by `links` in setup.zsh
+config/             # one folder per tool, linked by `links` in setup.zsh
 prompts/            # agent guides, linked to ~/.claude/guides
 scripts/            # standalone zsh scripts, linked to ~/Scripts
-.vscode/tasks.json  # "Dotfiles: Setup Mac" and "Dotfiles: Test VM" tasks
+.vscode/            # "Dotfiles: Setup Mac" and "Dotfiles: Test VM" tasks
 ```
 
 ## Commands
