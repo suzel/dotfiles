@@ -37,9 +37,5 @@
   "[json][jsonc][snippets]": {
     "editor.defaultFormatter": "vscode.json-language-features",
     "editor.formatOnSave": true
-  },
-  "[lua]": {
-    "editor.defaultFormatter": "JohnnyMorganz.stylua",
-    "editor.formatOnSave": true
   }
 }

@@ -1,7 +1,6 @@
 {
   "recommendations": [
     "anthropic.claude-code",
-    "johnnymorganz.stylua",
     "mkhl.shfmt",
     "tamasfe.even-better-toml"
   ]

@@ -283,9 +283,6 @@
   "[jsonc]": {
     "prettier.trailingComma": "none"
   },
-  "[lua]": {
-    "editor.defaultFormatter": "JohnnyMorganz.stylua"
-  },
   "[markdown]": {
     "diffEditor.ignoreTrimWhitespace": false,
     "editor.codeActionsOnSave": {
