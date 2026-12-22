@@ -8,7 +8,6 @@
   },
 
   // Whitespace
-  "files.eol": "\n",
   "files.insertFinalNewline": true,
   "files.trimTrailingWhitespace": true,
 
@@ -29,11 +28,13 @@
     "editor.insertSpaces": false
   },
 
-  // Formatters
+  // Shell
   "[shellscript]": {
     "editor.defaultFormatter": "mkhl.shfmt",
     "editor.formatOnSave": true
   },
+
+  // JSON
   "[json][jsonc][snippets]": {
     "editor.defaultFormatter": "vscode.json-language-features",
     "editor.formatOnSave": true
