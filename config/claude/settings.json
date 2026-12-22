@@ -1,12 +1,14 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "env": {
     "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "true",
     "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "true",
     "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "true",
     "CLAUDE_CODE_ENABLE_TASKS": "true",
-    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "true",
     "CLAUDE_CODE_NO_FLICKER": "true",
-    "DISABLE_COMPACT": "false",
     "DISABLE_ERROR_REPORTING": "true",
     "DISABLE_INSTALLATION_CHECKS": "true",
     "ENABLE_LSP_TOOL": "true",
@@ -14,10 +16,6 @@
     "FORCE_AUTOUPDATE_PLUGINS": "true",
     "MAX_MCP_OUTPUT_TOKENS": "19999",
     "USE_BUILTIN_RIPGREP": "false"
-  },
-  "attribution": {
-    "commit": "",
-    "pr": ""
   },
   "permissions": {
     "allow": [
@@ -47,12 +45,10 @@
       "Bash(source:*)",
       "Bash(sqlite3:*)",
       "Bash(tail:*)",
-      "Bash(touch:*)",
-      "Read(~/.claude/skills/**)"
+      "Bash(touch:*)"
     ],
     "deny": [
-      "NotebookEdit",
-      "DesignSync",
+      "AskUserQuestion",
       "CronCreate",
       "CronDelete",
       "CronList",
@@ -61,24 +57,21 @@
       "PushNotification",
       "RemoteTrigger",
       "ReportFindings",
-      "ScheduleWakeup",
-      "AskUserQuestion"
-    ],
-    "defaultMode": "auto"
+      "ScheduleWakeup"
+    ]
   },
-  "model": "opus",
-  "disableClaudeAiConnectors": true,
-  "disableBundledSkills": true,
-  "disableWorkflows": true,
-  "disableArtifact": true,
   "enabledPlugins": {
     "cc-plugin-agents-md@builtin": true,
     "cc-plugin-plugin-authoring@builtin": false,
     "rust-analyzer-lsp@claude-plugins-official": false,
     "svelte@svelte": false,
-    "typescript-lsp@claude-plugins-official": false,
-    "swift-lsp@claude-plugins-official": true
+    "swift-lsp@claude-plugins-official": false,
+    "typescript-lsp@claude-plugins-official": false
   },
+  "disableArtifact": true,
+  "disableWorkflows": true,
+  "disableBundledSkills": true,
+  "disableClaudeAiConnectors": true,
   "extraKnownMarketplaces": {
     "svelte": {
       "source": {
@@ -91,23 +84,24 @@
   "viewMode": "default",
   "feedbackDrafts": "off",
   "spinnerTipsEnabled": false,
-  "alwaysThinkingEnabled": true,
+  "alwaysThinkingEnabled": false,
+  "model": "opus",
   "modelSettings": {
-    "claude-opus-5-5": {
+    "claude-opus-5-6": {
       "effortLevel": "high"
     },
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
       "effortLevel": "medium"
     }
   },
+  "theme": "dark-ansi",
+  "preferredNotifChannel": "auto",
   "promptSuggestionEnabled": false,
   "prefersReducedMotion": true,
   "autoMemoryEnabled": false,
   "autoDreamEnabled": false,
   "showThinkingSummaries": true,
   "skipDangerousModePermissionPrompt": true,
-  "theme": "dark-ansi",
-  "preferredNotifChannel": "auto",
   "autoCompactEnabled": false,
   "showTurnDuration": true,
   "terminalProgressBarEnabled": true
