@@ -62,8 +62,9 @@ What macOS and the tools do that their docs don't say:
   with `xattr -drs`. Without `-s`, `-r` fails on broken symlinks inside the bundle.
 - Rex labels its app client with the ComputerName (`scutil --get ComputerName`), not
   `hostname -s`, which is "192" in the VM. A running Rex keeps its old `init.lua` until it
-  and `rex server` restart. On a busy Mac its client takes more than 5 seconds to connect, so
-  `macos` waits for it in `rex client ls`.
+  and `rex server` restart. On a busy Mac its client takes more than 5 seconds to connect,
+  and its first connection can drop right after it shows in `rex client ls`, so `macos` retries
+  `apply_settings` until it succeeds.
 
 ## Tart
 

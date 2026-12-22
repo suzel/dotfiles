@@ -150,7 +150,7 @@ macos() {
   open -ga Rex
   local name=$(scutil --get ComputerName)
   for _ in {1..60}; do
-    [[ $(rex client ls) == *"$name"* ]] && break
+    rex -C "$name" do apply_settings &>/dev/null && return
     sleep 1
   done
   rex -C "$name" do apply_settings
