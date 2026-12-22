@@ -17,7 +17,8 @@ error() { echo "\033[0;31m❌️ $*\033[0m" >&2; }
 success() { echo "\033[0;32m✅ $*\033[0m"; }
 
 # Error trap: report and continue
-TRAPZERR() { error "Error at ${funcfiletrace[1]}"; }
+failed=0
+TRAPZERR() { failed=1 && error "Error at ${funcfiletrace[1]}"; }
 
 # Close System Settings to prevent it from overriding changes
 killall "System Settings" 2>/dev/null || true
@@ -345,3 +346,4 @@ killall SystemUIServer 2>/dev/null || true
 
 info "Log out for Dark Mode, relaunch apps for window shortcuts."
 info "Done. Check for errors above."
+exit $failed

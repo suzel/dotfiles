@@ -25,6 +25,7 @@ error() { echo "\033[0;31m❌️ $*\033[0m" >&2; }
 success() { echo "\033[0;32m✅ $*\033[0m"; }
 
 # Error trap: report and exit
+failed=0
 TRAPZERR() { error "Error at ${funcfiletrace[1]}" && exit 1; }
 
 links=(
@@ -100,8 +101,10 @@ packages() {
     $(sysctl -n kern.hv_vmm_present) == 0 ]] ||
     export HOMEBREW_BUNDLE_MAS_SKIP="$(awk '/^mas / {print $NF}' "$brewfile")"
   local -x HOMEBREW_NO_AUTO_UPDATE=1
-  brew bundle -q --file="$brewfile" ||
+  brew bundle -q --file="$brewfile" || {
     warn "Some packages failed, re-run: dotfiles packages"
+    failed=1
+  }
   brew cleanup --prune=all >/dev/null
   brew autoupdate delete >/dev/null
   mkdir -p ~/Library/LaunchAgents
@@ -142,7 +145,7 @@ github() {
 # macOS defaults, Rex settings
 macos() {
   info "Applying macOS settings..."
-  zsh "$DOTFILES/scripts/defaults.zsh"
+  zsh "$DOTFILES/scripts/defaults.zsh" || failed=1
   xattr -drs com.apple.quarantine /Applications/Rex.app
   open -ga Rex
   local name=$(scutil --get ComputerName)
@@ -161,6 +164,7 @@ main() {
     ((${+functions[$step]} == 0)) && error "Unknown step: $step" && exit 1
     $step
   done
+  ((failed)) && error "Completed with errors, see above." && exit 1
   success "Completed!"
 }
 
