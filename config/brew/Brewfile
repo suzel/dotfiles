@@ -1,5 +1,6 @@
 # Taps
 tap "domt4/autoupdate", trusted: true
+tap "openai/tools", trusted: true
 
 # Fonts
 cask "font-figtree"
@@ -85,6 +86,7 @@ brew "just"
 brew "lefthook"
 brew "mkcert"
 brew "node"
+brew "openai/tools/tart"
 brew "opentofu"
 brew "osv-scanner"
 brew "pi-coding-agent"
