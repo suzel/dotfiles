@@ -1,3 +1,14 @@
 # Preferences
 
-- Write commit messages in English.
+## Replies
+
+- Reply in the language I write in; keep code, comments and docs in English.
+- When I ask a question or for an opinion, answer it and don't change files.
+- Keep replies short: recommend one option, not a list of alternatives.
+
+## Git
+
+- Write commit messages in English: one short sentence, Conventional Commits.
+- Keep each commit to one change; don't mix unrelated edits.
+- Never force-push or rewrite history that has been pushed.
+- Push only when I ask.
