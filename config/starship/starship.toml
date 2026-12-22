@@ -5,7 +5,11 @@ add_newline = false
 command_timeout = 1000
 
 # Shown modules
-format = """$directory$git_branch$nodejs$rust${custom.svelte}$character"""
+format = """$directory$git_branch$git_state$git_status$nodejs$rust${custom.svelte}$cmd_duration$character"""
+
+# Claude Code status line
+[profiles]
+claude-code = '$claude_model$git_branch$claude_context'
 
 # Prompt arrow
 [character]
@@ -17,11 +21,28 @@ error_symbol = '[➜](bold red)'
 symbol = "\ue702 "
 format = '[$symbol$branch(:$remote_branch)]($style) '
 
-# AWS profile
-[aws]
-format = '[$symbol(profile: "$profile" )(\(region: $region\) )]($style)'
-style = 'bold blue'
-symbol = "\ue33d "
+# Rebase, merge or cherry-pick in progress
+[git_state]
+format = '[$state( $progress_current/$progress_total)]($style) '
+
+# Uncommitted files and unpushed commits
+[git_status]
+format = '([$all_status$ahead_behind]($style))'
+style = 'bold yellow'
+conflicted = '=$count '
+stashed = ''
+deleted = '✘$count '
+renamed = '»$count '
+modified = '!$count '
+staged = '+$count '
+untracked = '?$count '
+ahead = '⇡$count '
+behind = '⇣$count '
+diverged = '⇡$ahead_count ⇣$behind_count '
+
+# Duration of commands over 2 seconds
+[cmd_duration]
+format = '[$duration]($style) '
 
 # Node icon
 [nodejs]
@@ -40,11 +61,19 @@ symbol = "\ue8b7 "
 style = 'bold #ff3e00'
 format = '[$symbol]($style)'
 
-# Kubernetes context
-[kubernetes]
-symbol = '☸ '
-format = '[$symbol$context( \($namespace\))]($style) '
+# Claude model and effort
+[claude_model]
+format = '[$model( $effort)]($style) '
 
-# Docker context
-[docker_context]
-disabled = true
+# Claude context usage, always shown
+[[claude_context.display]]
+threshold = 0.0
+style = 'bold green'
+
+[[claude_context.display]]
+threshold = 60.0
+style = 'bold yellow'
+
+[[claude_context.display]]
+threshold = 80.0
+style = 'bold red'
