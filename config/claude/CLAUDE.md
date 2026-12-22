@@ -1,18 +1,21 @@
-# Guides
+# Instructions
 
-IMPORTANT: Before writing, editing or planning code in these areas, including plans and specs with
-code examples, read every matching guide in ~/.claude/guides/ with the Read tool, not Bash. Skip
-guides already in context.
+## Guides
 
-- Zsh scripts → zsh.md
-- TypeScript, including Svelte components → typescript.md
-- Rust code and crates → rust.md
-- Svelte components, SvelteKit routes, load functions, form actions, hooks → svelte.md
-- HTML, CSS, UI design → frontend.md
-- REST APIs, endpoints, HTTP scenarios → api.md
-- GitHub Actions workflows, Dockerfiles → devops.md
-- VS Code snippets → vscode.md
-- Obsidian notes and canvases → obsidian.md
+Before writing or planning code, even in chat, use the Read tool, not Bash, for every matching
+guide in ~/.claude/guides/ not already in context:
 
-@~/.claude/guides/workflows.md
-@~/.claude/guides/preferences.md
+- Zsh: zsh.md
+- TypeScript and Svelte: typescript.md
+- Rust: rust.md
+- Svelte and SvelteKit: svelte.md
+- HTML, CSS, UI design: frontend.md
+- REST APIs, HTTP scenarios: api.md
+- GitHub Actions, Dockerfiles: devops.md
+- VS Code and snippets: vscode.md
+- Obsidian: obsidian.md
+
+## Rules
+
+- Workflows: @~/.claude/guides/workflows.md
+- Preferences: @~/.claude/guides/preferences.md
