@@ -14,37 +14,11 @@
       }
     },
     {
-      // Runs setup.zsh in a Tart VM, reused if it exists or cloned fresh.
+      // Runs the setup.zsh steps in a Tart VM.
       "label": "Dotfiles: Test VM",
       "type": "shell",
       "icon": { "id": "vm-running" },
-      "options": {
-        "shell": { "executable": "/bin/zsh", "args": [ "-c" ] },
-        "env": {
-          "VM": "dotfiles-test",
-          "IMAGE": "ghcr.io/cirruslabs/macos-golden-gate-vanilla:latest",
-          "SETUP": "zsh Projects/dotfiles/setup.zsh",
-          "SSH_ASKPASS_REQUIRE": "force"
-        }
-      },
-      "command": [
-        "export SSH_ASKPASS=$(mktemp);",
-        "print '#!/bin/sh\\necho admin' >$SSH_ASKPASS; chmod +x $SSH_ASKPASS;",
-        "tart stop $VM;",
-        "[[ ${input:mode} == reuse ]] && tart get $VM >/dev/null 2>&1 ||",
-        "  { tart clone $IMAGE $VM --concurrency 16 --overwrite;",
-        "  tart set $VM --disk-size 150 || exit; };",
-        "tart run $VM --dir=dotfiles:${workspaceFolder}:ro &!",
-        "s=(ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null",
-        "  admin@$(tart ip $VM --wait 300));",
-        "share=\"'/Volumes/My Shared Files/dotfiles'\";",
-        "up() { until $s test -d $share 2>/dev/null; do sleep 5; done };",
-        "up; $s mkdir -p Projects '&&' ln -sfn $share Projects/dotfiles || exit;",
-        "$s 'echo Defaults verifypw=any | sudo tee /etc/sudoers.d/vm;'",
-        "  $SETUP homebrew repo packages config shell || exit;",
-        "$s 'sudo shutdown -r now'; sleep 30; up; sleep 60;",
-        "$s $SETUP homebrew macos"
-      ],
+      "command": "./scripts/test-vm.zsh reuse",
       "group": {
         "kind": "test",
         "isDefault": true
@@ -52,15 +26,6 @@
       "presentation": {
         "focus": true
       }
-    }
-  ],
-  "inputs": [
-    {
-      "id": "mode",
-      "type": "pickString",
-      "description": "Reuse the test VM or clone it fresh?",
-      "options": [ "reuse", "fresh" ],
-      "default": "reuse"
     }
   ]
 }
