@@ -80,6 +80,10 @@
       }
     }
   },
+  "statusLine": {
+    "type": "command",
+    "command": "starship statusline claude-code"
+  },
   "outputStyle": "default",
   "viewMode": "default",
   "feedbackDrafts": "off",
