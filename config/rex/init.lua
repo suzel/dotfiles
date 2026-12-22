@@ -19,6 +19,13 @@ local settings = {
 	-- Cursor
 	{ "setting.terminal.cursor.blink", { value = "normal" } },
 	{ "setting.terminal.cursor.shaders", { value = true } },
+	{ "setting.terminal.cursor.shader", { value = "warp" } },
+
+	-- Animation
+	{ "setting.interface.animation.style", { value = "natural" } },
+	{ "setting.interface.active_panes.active_border_animation", { value = "move" } },
+	{ "setting.terminal.scrolling.smooth", { value = true } },
+	{ "setting.terminal.selection.play_animation_on_copy", { value = true } },
 
 	-- Keyboard, padding, selection
 	{ "setting.terminal.keyboard.option", { value = "left_sends_alt" } },
