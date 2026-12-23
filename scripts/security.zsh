@@ -114,7 +114,11 @@ sudo defaults write \
 info "Enabling FileVault..."
 
 # Enable FileVault disk encryption
-fdesetup isactive >/dev/null || sudo fdesetup enable
+# (without -outputplist macOS 26 and later don't show the recovery key)
+fdesetup isactive >/dev/null || {
+  warn "Save the RecoveryKey shown below, it is not stored anywhere."
+  sudo fdesetup enable -outputplist
+}
 
 # =============================================================================
 # Gatekeeper
