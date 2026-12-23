@@ -58,6 +58,9 @@ sudo $FW --setallowsigned on || error "Failed to allow signed apps"
 sudo $FW --setallowsignedapp off ||
   error "Failed to disable signed app exceptions"
 
+# Block all non-essential incoming connections
+sudo $FW --setblockall on || error "Failed to block incoming connections"
+
 # =============================================================================
 # Network Ports & Services
 # =============================================================================
