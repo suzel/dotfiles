@@ -14,6 +14,7 @@ guide in ~/.claude/guides/ not already in context:
 - GitHub Actions, Dockerfiles: devops.md
 - VS Code and snippets: vscode.md
 - Obsidian: obsidian.md
+- README files: docs.md
 
 ## Rules
 
