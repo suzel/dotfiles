@@ -124,10 +124,12 @@ fdesetup isactive >/dev/null || {
 # Gatekeeper
 # =============================================================================
 
-info "Enabling Gatekeeper..."
+info "Checking Gatekeeper..."
 
-# Only allow apps from the App Store and identified developers
-sudo spctl --global-enable || error "Failed to enable Gatekeeper"
+# On by default. Don't turn it on with spctl: that can allow App Store apps
+# only, which no command can undo
+spctl --status &>/dev/null ||
+  error "Gatekeeper is off, turn it on in System Settings"
 
 # =============================================================================
 # Automatic Updates
