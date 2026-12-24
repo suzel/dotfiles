@@ -135,6 +135,13 @@ defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
 defaults write NSGlobalDomain _HIHideMenuBar -bool true
 
 # =============================================================================
+# Screen Saver
+# =============================================================================
+
+# Never start the screen saver, the display turns off instead
+defaults -currentHost write com.apple.screensaver idleTime -int 0
+
+# =============================================================================
 # Dock
 # =============================================================================
 

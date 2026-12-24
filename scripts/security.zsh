@@ -176,14 +176,15 @@ softwareupdate --schedule on
 
 info "Configuring screen lock..."
 
-# Require password immediately after sleep or screen saver
+# Require password immediately after the display turns off
 # (com.apple.screensaver askForPassword is ignored since macOS 10.13.4)
 sysadminctl -screenLock status 2>&1 | grep -q immediate ||
   sudo sysadminctl -screenLock immediate -password - ||
   error "Failed to set screen lock"
 
-# Start the screen saver after 5 minutes of inactivity
-defaults -currentHost write com.apple.screensaver idleTime -int 300
+# Turn the display off after 10 minutes on power, 2 on battery
+sudo pmset -c displaysleep 10 || error "Failed to set display sleep on power"
+sudo pmset -b displaysleep 2 || error "Failed to set display sleep on battery"
 
 # =============================================================================
 # Remote Access
