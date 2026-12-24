@@ -64,5 +64,5 @@ vm sudo shutdown -r now || true
 sleep 30
 wait_vm
 sleep 60
-vm $SETUP homebrew macos
+vm $SETUP homebrew macos handy
 success "VM test passed!"

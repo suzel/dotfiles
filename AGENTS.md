@@ -58,6 +58,7 @@ scripts/            # zsh scripts
 - App Store apps wait forever for a sign-in in a VM, so skip them there.
 - A downloaded app waits for a prompt on first open, so remove its quarantine with `xattr -drs`.
 - Rex reads `init.lua` changes only after both the app and `rex server` restart.
+- Handy saves API keys in its settings file, so `handy` merges ours into it instead of linking.
 - Rex connects slowly and can drop the first connection, so keep the retry in `macos`.
 
 ## Git

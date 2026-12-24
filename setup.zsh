@@ -6,7 +6,7 @@
 # Homebrew, packages, configs and macOS defaults.
 # Usage: curl -fsSL https://git.io/suzel-dotfiles | zsh -s (full install)
 #        ./setup.zsh config packages (single steps)
-# Steps: homebrew repo packages config shell github macos
+# Steps: homebrew repo packages config shell github macos handy
 # =============================================================================
 
 set -euo pipefail
@@ -17,6 +17,7 @@ readonly REPO_URL="https://github.com/suzel/dotfiles.git"
 readonly GH_RAW="https://raw.githubusercontent.com"
 readonly BREW_URL="$GH_RAW/Homebrew/install/HEAD/install.sh"
 readonly CODE_USER="$HOME/Library/Application Support/Code/User"
+readonly HANDY="$HOME/Library/Application Support/com.pais.handy"
 
 # Logging
 info() { echo "\033[0;34mℹ️  $*\033[0m"; }
@@ -58,6 +59,9 @@ links=(
   config/zed/settings.json ~/.config/zed/settings.json
   config/zed/keymap.json ~/.config/zed/keymap.json
   config/zed/tasks.json ~/.config/zed/tasks.json
+
+  # Handy
+  config/handy/hooks/paragraphs.swift $HANDY/hooks/paragraphs.swift
 )
 
 # Homebrew + CLT
@@ -156,9 +160,27 @@ macos() {
   rex -C "$name" do apply_settings
 }
 
+# Handy hook, speech model, settings
+handy() {
+  info "Setting up Handy (downloads a 900 MB model once)..."
+  local store="$HANDY/settings_store.json" merged
+  swiftc -O -o "$HANDY/hooks/transcription" "$HANDY/hooks/paragraphs.swift"
+  uvx hf download handy-computer/whisper-large-v3-turbo-gguf \
+    whisper-large-v3-turbo-Q8_0.gguf \
+    --revision 5eaf945c7978e564bae5b28a5b1639dd93c2bfb1 >/dev/null
+  [[ -f $store ]] || {
+    xattr -drs com.apple.quarantine /Applications/Handy.app
+    print '{}' >"$store"
+  }
+  pkill -x handy && sleep 1
+  merged=$(jq -s '.[0] * .[1]' "$store" "$DOTFILES/config/handy/settings.json")
+  print -r -- "$merged" >"$store"
+  open -ga Handy
+}
+
 # Run steps
 main() {
-  (($#)) || set -- homebrew repo packages config shell github macos
+  (($#)) || set -- homebrew repo packages config shell github macos handy
   local step
   for step; do
     ((${+functions[$step]} == 0)) && error "Unknown step: $step" && exit 1
