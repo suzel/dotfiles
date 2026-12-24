@@ -268,7 +268,7 @@
   "workbench.enableExperiments": false,
   "workbench.experimental.modernUI": true,
   "workbench.experimental.modernUIUppercaseViewHeaders": true,
-  "workbench.fontAliasing": "auto",
+  "workbench.fontAliasing": "antialiased",
   "workbench.iconTheme": "symbols",
   "workbench.preferredDarkColorTheme": "Cursor Dark Midnight",
   "workbench.preferredLightColorTheme": "Cursor Light",
