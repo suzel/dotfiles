@@ -98,6 +98,11 @@
       "effortLevel": "medium"
     }
   },
+  "language": "turkish",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
   "theme": "dark-ansi",
   "preferredNotifChannel": "auto",
   "promptSuggestionEnabled": false,
