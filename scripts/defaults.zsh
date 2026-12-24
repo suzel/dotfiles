@@ -311,6 +311,15 @@ shortcuts=(
 defaults write NSGlobalDomain NSUserKeyEquivalents -dict-add \
   ${shortcuts//\//$'\e'}
 
+# ⌃⌥4 for Arrange > Quarters: its menu path also matches a section title
+# JSON keeps the numbers integers, macOS ignores the shortcut otherwise
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add
+defaults export com.apple.symbolichotkeys - |
+  plutil -replace AppleSymbolicHotKeys.256 -json \
+    '{"enabled":true,"value":{"type":"standard","parameters":[52,21,786432]}}' \
+    -o - - |
+  defaults import com.apple.symbolichotkeys -
+
 # =============================================================================
 # Screenshots
 # =============================================================================
