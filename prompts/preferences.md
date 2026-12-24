@@ -5,6 +5,7 @@
 - Reply in the language I write in; keep code, comments and docs in English.
 - When I ask a question or for an opinion, answer it and don't change files.
 - Keep replies short: recommend one option, not a list of alternatives.
+- Reply in 1–3 short sentences to voice or speech-transcribed messages.
 
 ## Git
 
