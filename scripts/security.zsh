@@ -219,8 +219,8 @@ sudo defaults write $NAT_PREF NAT -dict Enabled -int 0 2>/dev/null || true
   error "Failed to disable content caching"
 
 # Disable AirPlay Receiver (listens on *:5000 and *:7000)
-defaults -currentHost write com.apple.controlcenter \
-  AirplayReceiverEnabled -bool false
+defaults write com.apple.airplay AirPlayReceiverEnabled -bool false
+notifyutil -p com.apple.airplay.receiver.prefs
 
 # Disable Handoff
 defaults -currentHost write $HANDOFF_PREF ActivityAdvertisingAllowed -bool false
