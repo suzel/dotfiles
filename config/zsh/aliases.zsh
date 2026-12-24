@@ -62,6 +62,8 @@ alias pnup='pnpm upgrade --latest'
 
 # Claude
 alias cc='claude'
+alias ccv='claude --dangerously-skip-permissions "/voice call"'
+alias ccvo='cd "$(obsidian vault info=path)" && claude --dangerously-skip-permissions "/voice call"'
 alias claude-yolo='claude --dangerously-skip-permissions'
 alias ccr='claude --resume'
 alias ccc='claude --continue'
