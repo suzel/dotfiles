@@ -277,6 +277,21 @@ sudo defaults write $LOGIN_PREF RetriesUntilHint -int 0
 sudo defaults delete $LOGIN_PREF AdminHostInfo 2>/dev/null || true
 
 # =============================================================================
+# System Settings
+# =============================================================================
+
+info "Requiring an admin password for system-wide settings..."
+
+# Ask for an admin password each time a system-wide setting is unlocked
+for name in "" .energysaver .network .printing .sharing .softwareupdate \
+  .startupdisk .timemachine; do
+  security -q authorizationdb read system.preferences$name |
+    plutil -replace shared -bool false -o - - |
+    sudo security -q authorizationdb write system.preferences$name ||
+    error "Failed to protect system.preferences$name"
+done
+
+# =============================================================================
 # Terminal Security
 # =============================================================================
 
