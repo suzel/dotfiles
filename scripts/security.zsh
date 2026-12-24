@@ -86,6 +86,17 @@ sudo defaults write /Library/Preferences/com.apple.mDNSResponder.plist \
   NoMulticastAdvertisements -bool true
 
 # =============================================================================
+# DNS
+# =============================================================================
+
+info "Setting DNS servers..."
+
+# Use Quad9, which blocks malicious domains
+# (undo on networks that need their own: networksetup -setdnsservers Wi-Fi empty)
+sudo networksetup -setdnsservers Wi-Fi 9.9.9.9 149.112.112.112 ||
+  error "Failed to set DNS servers"
+
+# =============================================================================
 # Host Name
 # =============================================================================
 
