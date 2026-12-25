@@ -18,6 +18,7 @@ readonly GH_RAW="https://raw.githubusercontent.com"
 readonly BREW_URL="$GH_RAW/Homebrew/install/HEAD/install.sh"
 readonly CODE_USER="$HOME/Library/Application Support/Code/User"
 readonly HANDY="$HOME/Library/Application Support/com.pais.handy"
+readonly SECRETS="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Secrets"
 # Same as .zshenv, so brew saves tap trust where later shells read it
 export XDG_CONFIG_HOME="$HOME/.config"
 
@@ -131,16 +132,21 @@ shell() {
   [[ $(dscl . -read ~ UserShell) == *$zsh ]] || sudo chsh -s $zsh $USER
 }
 
-# GitHub login, signing key
+# SSH key from iCloud, or GitHub login and signing key
 github() {
-  info "Setting up GitHub (approve in the browser)..."
-  local scope=admin:ssh_signing_key
-  gh auth status &>/dev/null ||
-    gh auth login -h github.com -p ssh -w -s $scope </dev/tty
-  [[ $(gh auth status 2>&1) == *$scope* ]] ||
-    gh auth refresh -h github.com -s $scope </dev/tty
-  gh ssh-key add ~/.ssh/id_ed25519.pub --type signing \
-    --title "$(scutil --get ComputerName)"
+  info "Setting up GitHub..."
+  local scope=admin:ssh_signing_key backup="$SECRETS/ssh/id_ed25519"
+  mkdir -p ~/.ssh
+  if [[ -f $backup ]]; then
+    [[ -f ~/.ssh/id_ed25519 ]] || cp -p "$backup" "$backup.pub" ~/.ssh/
+  else
+    gh auth status &>/dev/null ||
+      gh auth login -h github.com -p ssh -w -s $scope </dev/tty
+    [[ $(gh auth status 2>&1) == *$scope* ]] ||
+      gh auth refresh -h github.com -s $scope </dev/tty
+    gh ssh-key add ~/.ssh/id_ed25519.pub --type signing \
+      --title "$(scutil --get ComputerName)"
+  fi
   chmod 700 ~/.ssh
   grep -qx '  UseKeychain yes' ~/.ssh/config 2>/dev/null ||
     print -r -- $'\nHost *\n  UseKeychain yes\n  AddKeysToAgent yes' \
