@@ -52,14 +52,17 @@ alias drm='docker ps -aq | xargs docker rm -f'
 alias dclean='docker system prune -af'
 
 # PNPM
-alias pni='pnpm install'
+alias pni='pnpm i'
 alias pna='pnpm add'
 alias pnad='pnpm add -D'
+alias pnrm='pnpm remove'
 alias pns='pnpm start'
 alias pnr='pnpm run'
-alias pnd='pnpm run dev'
-alias pnb='pnpm run build'
-alias pnup='pnpm upgrade --latest'
+alias pnd='pnpm dev'
+alias pnb='pnpm build'
+alias pnt='pnpm test'
+alias pnl='pnpm lint'
+alias pnup='pnpm up -L'
 
 # Claude
 alias cc='claude'
