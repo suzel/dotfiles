@@ -60,6 +60,7 @@
       },
       "command": [
         "addons=(${input:suzelAddons});",
+        "(( $#addons )) || exit 0;",
         "pnpm -C $SV_ADDONS build &&",
         "pnpm dlx sv@latest add",
         "  --install=pnpm",
@@ -81,6 +82,7 @@
       "args": {
         "multiPick": true,
         "separator": " ",
+        "default": "",
         "options": ["design", "base", "auth", "shop", "seo", "tools", "devops"]
       }
     }
