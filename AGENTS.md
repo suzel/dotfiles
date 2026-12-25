@@ -36,7 +36,7 @@ scripts/            # zsh scripts
 
 - After each zsh edit, lint with `zsh -n <file>`.
 - Then format with `shfmt -w -ln zsh -ci -i 2 <file>`.
-- After changing `setup.zsh`, the Brewfile or a script, run `reuse`, then finish with `fresh`.
+- After changing `setup.zsh`, the Brewfile or a script, ask before running `reuse`, then `fresh`.
 - The VM test does not run `security.zsh`, so only lint it.
 - Finish only when these checks pass.
 
