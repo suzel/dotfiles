@@ -18,6 +18,8 @@ readonly GH_RAW="https://raw.githubusercontent.com"
 readonly BREW_URL="$GH_RAW/Homebrew/install/HEAD/install.sh"
 readonly CODE_USER="$HOME/Library/Application Support/Code/User"
 readonly HANDY="$HOME/Library/Application Support/com.pais.handy"
+# Same as .zshenv, so brew saves tap trust where later shells read it
+export XDG_CONFIG_HOME="$HOME/.config"
 
 # Logging
 info() { echo "\033[0;34mℹ️  $*\033[0m"; }
