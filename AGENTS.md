@@ -47,8 +47,7 @@ scripts/            # zsh scripts
 - The tree is shared read-only, so apps in the VM can't write into this repo.
 - The VM reboots before `macos`: Rex can't see fonts installed over SSH until the next login.
 - Never delete the Tart image or run `tart prune` without asking: a new download takes an hour.
-- For a lost image, run `tart import ~/VMs/golden-gate-vanilla.tvm dotfiles-test`.
-- Then run `tart set dotfiles-test --disk-size 150` and test with `reuse`, not `fresh`.
+- For a lost image, run `tart import ~/VMs/golden-gate-vanilla.tvm dotfiles-test && tart set dotfiles-test --disk-size 150`, then test with `reuse`, not `fresh`.
 - The `dotfiles-test` VM is safe to delete, the test creates it again.
 
 ## Known Issues
