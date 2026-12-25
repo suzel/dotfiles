@@ -15,6 +15,7 @@ set -euo pipefail
 readonly DOTFILES="${0:A:h:h}"
 readonly VM=dotfiles-test
 readonly IMAGE=ghcr.io/cirruslabs/macos-golden-gate-vanilla:latest
+readonly BACKUP=~/VMs/golden-gate-vanilla.tvm
 readonly SHARE="'/Volumes/My Shared Files/dotfiles'"
 readonly SETUP="zsh Projects/dotfiles/setup.zsh"
 
@@ -47,7 +48,11 @@ chmod +x $SSH_ASKPASS
 info "Starting $VM..."
 tart stop $VM 2>/dev/null || true
 if [[ ${1:-reuse} == fresh ]] || ! tart get $VM &>/dev/null; then
-  tart clone $IMAGE $VM --concurrency 16 --overwrite
+  if [[ -f $BACKUP ]] && ! tart list --source oci -q | grep -qx $IMAGE; then
+    tart import $BACKUP $VM --overwrite
+  else
+    tart clone $IMAGE $VM --concurrency 16 --overwrite
+  fi
   tart set $VM --disk-size 150
 fi
 tart run $VM --dir="dotfiles:${DOTFILES}:ro" &|
