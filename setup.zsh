@@ -188,6 +188,7 @@ main() {
   done
   ((failed)) && error "Completed with errors, see above." && exit 1
   success "Completed!"
+  info "Log out and back in to finish."
 }
 
 main "$@"
