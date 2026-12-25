@@ -33,5 +33,5 @@ export GH_TELEMETRY=false
 
 # Secrets (iCloud)
 set -a
-source "$ICLOUD_DIR/Secrets/secrets.env" 2>/dev/null
+source "$ICLOUD_DIR/Secrets/secrets.env"
 set +a
