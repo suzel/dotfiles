@@ -3,7 +3,7 @@
 # =============================================================================
 # Dotfiles VM Test
 # =============================================================================
-# Runs every setup.zsh step but github in a Tart VM, over SSH with no TTY.
+# Runs every setup.zsh step in a Tart VM, over SSH with no TTY.
 # Shares this working tree read-only, uncommitted changes included.
 # Usage: test-vm.zsh [reuse|fresh] (also run by: "Dotfiles: Test VM" task)
 # Requires: tart
@@ -62,7 +62,7 @@ wait_vm
 info "Running setup..."
 vm mkdir -p Projects '&&' ln -sfn $SHARE Projects/dotfiles
 vm 'echo Defaults verifypw=any | sudo tee /etc/sudoers.d/vm;' \
-  $SETUP homebrew repo packages config shell
+  $SETUP homebrew repo packages config shell secrets
 
 info "Rebooting before macos..."
 vm sudo shutdown -r now || true

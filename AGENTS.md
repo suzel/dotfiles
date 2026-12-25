@@ -29,7 +29,7 @@ scripts/            # zsh scripts
 - Follow `prompts/zsh.md` for zsh scripts.
 - Keep it minimal, with no unrequested options, helpers or abstractions.
 - Make every script safe to rerun: a second run changes nothing.
-- Make every setup step work without a terminal, except `github`.
+- Make every setup step work without a terminal.
 - Add every new config file to `links` in `setup.zsh`.
 
 ## Checking
@@ -42,7 +42,7 @@ scripts/            # zsh scripts
 
 ## Testing
 
-- The test runs every setup step in a Tart VM, except `github`, which needs a browser login.
+- The test runs every setup step in a Tart VM.
 - It uses the working tree, so uncommitted changes are tested too.
 - The tree is shared read-only, so apps in the VM can't write into this repo.
 - The VM reboots before `macos`: Rex can't see fonts installed over SSH until the next login.

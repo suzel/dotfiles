@@ -6,7 +6,7 @@
 # Homebrew, packages, configs and macOS defaults.
 # Usage: curl -fsSL https://git.io/suzel-dotfiles | zsh -s (full install)
 #        ./setup.zsh config packages (single steps)
-# Steps: homebrew repo packages config shell github macos handy
+# Steps: homebrew repo packages config shell secrets macos handy
 # =============================================================================
 
 set -euo pipefail
@@ -132,26 +132,19 @@ shell() {
   [[ $(dscl . -read ~ UserShell) == *$zsh ]] || sudo chsh -s $zsh $USER
 }
 
-# SSH key from iCloud, or GitHub login and signing key
-github() {
-  info "Setting up GitHub..."
-  local scope=admin:ssh_signing_key backup="$SECRETS/ssh/id_ed25519"
-  mkdir -p ~/.ssh
-  if [[ -f $backup ]]; then
-    [[ -f ~/.ssh/id_ed25519 ]] || cp -p "$backup" "$backup.pub" ~/.ssh/
-  else
-    gh auth status &>/dev/null ||
-      gh auth login -h github.com -p ssh -w -s $scope </dev/tty
-    [[ $(gh auth status 2>&1) == *$scope* ]] ||
-      gh auth refresh -h github.com -s $scope </dev/tty
-    gh ssh-key add ~/.ssh/id_ed25519.pub --type signing \
-      --title "$(scutil --get ComputerName)"
-  fi
-  chmod 700 ~/.ssh
+# SSH key from iCloud, passphrase saved to Keychain on first use
+secrets() {
+  info "Restoring the SSH key from iCloud..."
+  [[ -f $SECRETS/ssh/id_ed25519 ]] || {
+    warn "No SSH key in iCloud, skipping"
+    return
+  }
+  mkdir -p -m 700 ~/.ssh
+  [[ -f ~/.ssh/id_ed25519 ]] ||
+    cp -p "$SECRETS"/ssh/id_ed25519{,.pub} ~/.ssh/
   grep -qx '  UseKeychain yes' ~/.ssh/config 2>/dev/null ||
     print -r -- $'\nHost *\n  UseKeychain yes\n  AddKeysToAgent yes' \
       >>~/.ssh/config
-  ssh-add --apple-use-keychain ~/.ssh/id_ed25519 </dev/tty
 }
 
 # macOS defaults, Rex settings
@@ -188,7 +181,7 @@ handy() {
 
 # Run steps
 main() {
-  (($#)) || set -- homebrew repo packages config shell github macos handy
+  (($#)) || set -- homebrew repo packages config shell secrets macos handy
   local step
   for step; do
     ((${+functions[$step]} == 0)) && error "Unknown step: $step" && exit 1
