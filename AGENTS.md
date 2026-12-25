@@ -72,10 +72,10 @@ scripts/            # zsh scripts
 
 ## References
 
-- [Rex Lua scripts](https://www.superlogical.com/rex/docs/automate/lua-scripts)
+- [Rex documentation](https://www.superlogical.com/rex/docs)
 - [macOS defaults](https://macos-defaults.com)
 - [Tart documentation](https://tart.run/quick-start/)
-- [Homebrew Bundle](https://docs.brew.sh/Brew-Bundle-and-Brewfile)
-- [Zsh manual](https://zsh.sourceforge.io/Doc/Release/)
-- [Zed config](https://zed.dev/docs/configuring-zed)
+- [Homebrew documentation](https://docs.brew.sh/)
+- [Zsh documentation](https://zsh.sourceforge.io/Doc/)
+- [Zed documentation](https://zed.dev/docs)
 - [Starship config](https://starship.rs/config/)
