@@ -41,9 +41,10 @@ alias zshrc='${=EDITOR} $ZDOTDIR/.zshrc'
 alias aliasedit='${=EDITOR} $ZDOTDIR/aliases.zsh'
 
 # Brew
-alias bup='brew update && brew upgrade && brew cleanup'
+alias bup='brew upgrade'
 alias bout='brew outdated'
-alias bclean='brew cleanup -s && brew autoremove'
+alias bclean='brew cleanup -s --prune=all && brew autoremove'
+alias bdiff='brew bundle cleanup'
 
 # Docker
 alias dstop='docker ps -q | xargs docker stop'
