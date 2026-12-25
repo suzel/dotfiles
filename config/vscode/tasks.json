@@ -39,6 +39,50 @@
         "close": true
       },
       "problemMatcher": [ ]
+    },
+    {
+      "label": "sv: add add-ons",
+      "detail": "Adds the local @suzel add-ons to this project",
+      "type": "shell",
+      "icon": {
+        "color": "terminal.ansiMagenta",
+        "id": "extensions"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "SV_ADDONS": "${userHome}/Projects/sv"
+        },
+        "shell": {
+          "executable": "/bin/zsh",
+          "args": ["-c"]
+        }
+      },
+      "command": [
+        "addons=(${input:suzelAddons});",
+        "pnpm -C $SV_ADDONS build &&",
+        "pnpm dlx sv@latest add",
+        "  --install=pnpm",
+        "  --no-download-check",
+        "  file:$SV_ADDONS/packages/$^addons"
+      ],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": [ ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "suzelAddons",
+      "type": "command",
+      "command": "extension.commandvariable.pickStringRemember",
+      "args": {
+        "multiPick": true,
+        "separator": " ",
+        "options": ["design", "base", "auth", "shop", "seo", "tools", "devops"]
+      }
     }
   ]
 }
