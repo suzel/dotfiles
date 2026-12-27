@@ -58,6 +58,7 @@ cask "blender"
 cask "handy"
 cask "obsidian"
 cask "sublime-text"
+cask "tinycast"
 
 # Browsers
 cask "ardia"
