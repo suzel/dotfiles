@@ -41,17 +41,19 @@
       "problemMatcher": [ ]
     },
     {
-      "label": "sv: add add-ons",
-      "detail": "Adds the local @suzel add-ons to this project",
+      "label": "Template: test setup",
+      "detail": "Runs the setup on a clone in /tmp, asks only for the host",
       "type": "shell",
       "icon": {
         "color": "terminal.ansiMagenta",
-        "id": "extensions"
+        "id": "beaker"
       },
       "options": {
         "cwd": "${workspaceFolder}",
         "env": {
-          "SV_ADDONS": "${userHome}/Projects/sv"
+          "NAME": "test-project",
+          "DESCRIPTION": "Test project",
+          "DOMAIN": "example.com"
         },
         "shell": {
           "executable": "/bin/zsh",
@@ -59,30 +61,26 @@
         }
       },
       "command": [
-        "addons=(${input:suzelAddons});",
-        "pnpm -C $SV_ADDONS build &&",
-        "pnpm dlx sv@latest add",
-        "  --install=pnpm",
-        "  --no-download-check",
-        "  file:$SV_ADDONS/packages/$^addons"
+        "export GIT_CONFIG_COUNT=2",
+        "  GIT_CONFIG_KEY_0=user.name GIT_CONFIG_VALUE_0=\"$(git config user.name)\"",
+        "  GIT_CONFIG_KEY_1=user.email GIT_CONFIG_VALUE_1=\"$(git config user.email)\";",
+        "mkdir -p -m 700 /tmp/$USER-template;",
+        "d=$(mktemp -d /tmp/$USER-template/$NAME.XXXXXX) || exit;",
+        "git clone -q --depth 1 file://$PWD $d && cd $d && pnpm install --prefer-offline --silent || exit;",
+        "node setup/setup.ts --name $NAME --description $DESCRIPTION",
+        "  --domain $DOMAIN --keywords '' --private",
+        "  --github \"$(gh api user --jq .login)\"",
+        "  --author \"$(git config user.name)\" --email \"$(git config user.email)\"",
+        "  --website \"$(gh api user --jq .blog)\"",
+        "  --no-tools --no-services --no-update --fresh --no-repo &&",
+        "code -n $d"
       ],
       "presentation": {
         "panel": "dedicated",
-        "reveal": "always"
+        "reveal": "always",
+        "focus": true
       },
       "problemMatcher": [ ]
-    }
-  ],
-  "inputs": [
-    {
-      "id": "suzelAddons",
-      "type": "command",
-      "command": "extension.commandvariable.pickStringRemember",
-      "args": {
-        "multiPick": true,
-        "separator": " ",
-        "options": ["design", "base", "auth", "shop", "seo", "tools", "devops"]
-      }
     }
   ]
 }
