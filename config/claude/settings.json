@@ -88,6 +88,7 @@
   "viewMode": "default",
   "feedbackDrafts": "off",
   "spinnerTipsEnabled": false,
+  "terminalProgressBarEnabled": true,
   "alwaysThinkingEnabled": false,
   "model": "opus",
   "modelSettings": {
@@ -98,6 +99,7 @@
       "effortLevel": "medium"
     }
   },
+  "switchModelsOnFlag": false,
   "language": "turkish",
   "voice": {
     "enabled": true,
@@ -112,6 +114,5 @@
   "showThinkingSummaries": true,
   "skipDangerousModePermissionPrompt": true,
   "autoCompactEnabled": false,
-  "showTurnDuration": true,
-  "terminalProgressBarEnabled": true
+  "showTurnDuration": true
 }
