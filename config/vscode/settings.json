@@ -1,4 +1,10 @@
 {
+  // Better Scripts
+  "betterScripts.customIcons": {
+    "*design:*": "tailwind"
+  },
+  "betterScripts.iconSource": "theme",
+
   // Breadcrumbs
   "breadcrumbs.enabled": false,
 
