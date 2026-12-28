@@ -5,7 +5,7 @@ add_newline = false
 command_timeout = 1000
 
 # Shown modules
-format = """$directory$git_branch$git_state$git_status$nodejs$rust${custom.svelte}$character"""
+format = """$username$hostname$directory$git_branch$git_state$git_status$nodejs$rust${custom.svelte}$character"""
 
 # Claude Code status line
 [profiles]
