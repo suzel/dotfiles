@@ -9,6 +9,9 @@ command_timeout = 1000
 # Shown modules
 format = """$username$hostname$directory$git_branch$git_state$git_status$nodejs$rust${custom.svelte}$character"""
 
+# Duration of slow commands on the right
+right_format = '$cmd_duration'
+
 # Claude Code status line
 [profiles]
 claude-code = '$claude_model$git_branch$claude_context'
