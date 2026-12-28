@@ -5,7 +5,7 @@ add_newline = false
 command_timeout = 1000
 
 # Shown modules
-format = """$directory$git_branch$git_state$git_status$nodejs$rust${custom.svelte}$cmd_duration$character"""
+format = """$directory$git_branch$git_state$git_status$nodejs$rust${custom.svelte}$character"""
 
 # Claude Code status line
 [profiles]
@@ -39,10 +39,6 @@ untracked = '?$count '
 ahead = '⇡$count '
 behind = '⇣$count '
 diverged = '⇡$ahead_count ⇣$behind_count '
-
-# Duration of commands over 2 seconds
-[cmd_duration]
-format = '[$duration]($style) '
 
 # Node icon
 [nodejs]
