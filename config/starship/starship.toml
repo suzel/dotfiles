@@ -13,8 +13,8 @@ claude-code = '$claude_model$git_branch$claude_context'
 
 # Prompt arrow
 [character]
-success_symbol = '[➜](bold green)'
-error_symbol = '[➜](bold red)'
+success_symbol = '[➜](bold green) '
+error_symbol = '[➜](bold red) '
 
 # Git branch
 [git_branch]
