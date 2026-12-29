@@ -11,6 +11,7 @@
     "CLAUDE_CODE_NO_FLICKER": "true",
     "DISABLE_ERROR_REPORTING": "true",
     "DISABLE_INSTALLATION_CHECKS": "true",
+    "DISABLE_TELEMETRY": "true",
     "ENABLE_LSP_TOOL": "true",
     "ENABLE_TOOL_SEARCH": "true",
     "FORCE_AUTOUPDATE_PLUGINS": "true",
