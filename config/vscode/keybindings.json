@@ -43,7 +43,7 @@
         "workbench.action.closeActiveEditor"
       ]
     },
-    "when": "activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor'"
+    "when": "activeWebviewPanelId == markdown.preview"
   },
   {
     "key": "cmd+e",
