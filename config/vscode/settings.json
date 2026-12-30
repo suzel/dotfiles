@@ -198,10 +198,6 @@
   // Security
   "security.promptForLocalFileProtocolHandling": false,
 
-  // Snippet Studio
-  "snippetstudio.shell.snippets": [ ],
-  "snippetstudio.statusBar.showItem": false,
-
   // Svelte
   "svelte.enable-ts-plugin": true,
   "svelte.plugin.svelte.defaultScriptLanguage": "ts",

@@ -130,7 +130,6 @@ npm "typescript-language-server"
 npm "yaml"
 
 # VS Code Extensions
-vscode "alexdombroski.snippetstudio"
 vscode "antfu.iconify"
 vscode "anthropic.claude-code"
 vscode "anweber.vscode-httpyac"
