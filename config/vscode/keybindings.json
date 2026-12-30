@@ -52,7 +52,8 @@
       "commands": [
         "markdown.showPreview",
         "workbench.action.openPreviousRecentlyUsedEditorInGroup",
-        "workbench.action.closeActiveEditor"
+        "workbench.action.closeActiveEditor",
+        "markdown.preview.refresh"
       ]
     },
     "when": "editorLangId == markdown && editorTextFocus"
