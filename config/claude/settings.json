@@ -1,23 +1,23 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "_DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+    "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "1",
+    "CLAUDE_CODE_ENABLE_TASKS": "1",
+    "ENABLE_LSP_TOOL": "true",
+    "ENABLE_TOOL_SEARCH": "true",
+    "MAX_MCP_OUTPUT_TOKENS": "19999",
+    "USE_BUILTIN_RIPGREP": "0",
+    "CLAUDE_CODE_NO_FLICKER": "1",
+    "DISABLE_INSTALLATION_CHECKS": "1",
+    "FORCE_AUTOUPDATE_PLUGINS": "1"
+  },
   "attribution": {
     "commit": "",
     "pr": ""
-  },
-  "env": {
-    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
-    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
-    "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "1",
-    "CLAUDE_CODE_ENABLE_TASKS": "1",
-    "CLAUDE_CODE_NO_FLICKER": "1",
-    "DISABLE_ERROR_REPORTING": "1",
-    "DISABLE_INSTALLATION_CHECKS": "1",
-    "_DISABLE_TELEMETRY": "1",
-    "ENABLE_LSP_TOOL": "true",
-    "ENABLE_TOOL_SEARCH": "true",
-    "FORCE_AUTOUPDATE_PLUGINS": "1",
-    "MAX_MCP_OUTPUT_TOKENS": "19999",
-    "USE_BUILTIN_RIPGREP": "0"
   },
   "permissions": {
     "allow": [
@@ -71,36 +71,7 @@
       "ScheduleWakeup"
     ]
   },
-  "enabledPlugins": {
-    "cc-plugin-agents-md@builtin": true,
-    "cc-plugin-plugin-authoring@builtin": false,
-    "rust-analyzer-lsp@claude-plugins-official": false,
-    "svelte@svelte": false,
-    "swift-lsp@claude-plugins-official": false,
-    "typescript-lsp@claude-plugins-official": false
-  },
-  "disableArtifact": true,
-  "disableWorkflows": true,
-  "disableBundledSkills": true,
-  "disableClaudeAiConnectors": true,
-  "extraKnownMarketplaces": {
-    "svelte": {
-      "source": {
-        "source": "github",
-        "repo": "sveltejs/ai-tools"
-      }
-    }
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "starship statusline claude-code"
-  },
-  "outputStyle": "default",
-  "viewMode": "default",
-  "feedbackDrafts": "off",
-  "spinnerTipsEnabled": false,
-  "terminalProgressBarEnabled": true,
-  "alwaysThinkingEnabled": false,
+  "skipDangerousModePermissionPrompt": true,
   "model": "opus",
   "modelSettings": {
     "claude-opus-5-6": {
@@ -111,19 +82,48 @@
     }
   },
   "switchModelsOnFlag": false,
+  "alwaysThinkingEnabled": false,
   "language": "turkish",
+  "outputStyle": "default",
+  "autoMemoryEnabled": false,
+  "autoDreamEnabled": false,
+  "autoCompactEnabled": false,
+  "disableClaudeAiConnectors": true,
+  "disableBundledSkills": true,
+  "disableWorkflows": true,
+  "disableArtifact": true,
+  "enabledPlugins": {
+    "cc-plugin-agents-md@builtin": true,
+    "cc-plugin-plugin-authoring@builtin": false,
+    "rust-analyzer-lsp@claude-plugins-official": false,
+    "svelte@svelte": false,
+    "swift-lsp@claude-plugins-official": false,
+    "typescript-lsp@claude-plugins-official": false
+  },
+  "extraKnownMarketplaces": {
+    "svelte": {
+      "source": {
+        "source": "github",
+        "repo": "sveltejs/ai-tools"
+      }
+    }
+  },
+  "theme": "dark-ansi",
+  "viewMode": "default",
+  "statusLine": {
+    "type": "command",
+    "command": "starship statusline claude-code"
+  },
+  "showThinkingSummaries": true,
+  "showTurnDuration": true,
+  "terminalProgressBarEnabled": true,
+  "prefersReducedMotion": true,
+  "spinnerTipsEnabled": false,
+  "promptSuggestionEnabled": false,
+  "feedbackDrafts": "off",
+  "preferredNotifChannel": "auto",
   "voice": {
     "enabled": true,
     "mode": "hold"
-  },
-  "theme": "dark-ansi",
-  "preferredNotifChannel": "auto",
-  "promptSuggestionEnabled": false,
-  "prefersReducedMotion": true,
-  "autoMemoryEnabled": false,
-  "autoDreamEnabled": false,
-  "showThinkingSummaries": true,
-  "skipDangerousModePermissionPrompt": true,
-  "autoCompactEnabled": false,
-  "showTurnDuration": true
+  }
 }
