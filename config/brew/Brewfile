@@ -23,6 +23,7 @@ cask "knockknock"
 cask "lulu"
 cask "maccy"
 cask "monitorcontrol"
+cask "omniwm"
 cask "onyx"
 cask "the-unarchiver"
 
