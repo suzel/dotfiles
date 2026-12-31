@@ -16,6 +16,16 @@ right_format = '$cmd_duration'
 [profiles]
 claude-code = '$claude_model$git_branch$claude_context'
 
+# User name, also outside SSH
+[username]
+show_always = true
+format = '[$user]($style)'
+
+# Host name, also outside SSH
+[hostname]
+ssh_only = false
+format = '[@$hostname]($style) '
+
 # Prompt arrow
 [character]
 success_symbol = '[→](green) '
