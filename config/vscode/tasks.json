@@ -39,6 +39,51 @@
         "close": true
       },
       "problemMatcher": [ ]
+    },
+    {
+      "label": "Template: test",
+      "detail": "Makes a project from a copy of the SvelteKit template, uncommitted changes included",
+      "type": "shell",
+      "icon": {
+        "color": "terminal.ansiMagenta",
+        "id": "beaker"
+      },
+      "options": {
+        "cwd": "${userHome}/Projects/sveltekit-project",
+        "shell": {
+          "executable": "/bin/zsh",
+          "args": ["-c"]
+        }
+      },
+      "command": [
+        "d=/private/tmp/sveltekit-setup/${input:templateHost};",
+        "rm -rf $d && mkdir -p $d || exit;",
+        // A deleted file that isn't committed yet only gives a warning
+        "git ls-files -z --cached --others --exclude-standard | cpio -0pdm --quiet $d;",
+        "cd $d && git init -q && pnpm install &&",
+        "node setup/setup.ts --here --host ${input:templateHost} --name demo-app",
+        "  --description 'A demo app' --keywords '' --domain example.org --locale en-US",
+        "  --private --github demo --author Demo --email demo@example.org",
+        "  --website https://example.org",
+        "  --no-tools --no-services --no-update --fresh --no-repo &&",
+        "[[ ! -d setup && -z $(git ls-files --cached --others --exclude-standard '*.t') ]] &&",
+        "pnpm build && code --disable-workspace-trust . && print \"✓ $d\" ||",
+        "{ print \"✗ $d\"; exit 1 }"
+      ],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "focus": true
+      },
+      "problemMatcher": [ ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "templateHost",
+      "type": "pickString",
+      "description": "Where does the project run?",
+      "options": ["static", "node", "cloudflare"]
     }
   ]
 }
