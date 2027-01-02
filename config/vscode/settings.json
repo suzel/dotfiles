@@ -192,6 +192,10 @@
   // Security
   "security.promptForLocalFileProtocolHandling": false,
 
+  // Source Control
+  "scm.repositories.explorer": true,
+  "scm.repositories.selectionMode": "single",
+
   // Svelte
   "svelte.enable-ts-plugin": true,
   "svelte.plugin.svelte.defaultScriptLanguage": "ts",
