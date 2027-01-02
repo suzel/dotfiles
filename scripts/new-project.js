@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 // Makes a new project from a template/* branch of the sveltekit-project repo on GitHub: asks about
 // it and shows every answer on one screen to correct. Then it clones the template into
-// $PROJECTS_DIR, runs its setup with the answers and opens it in VS Code.
+// $PROJECTS_DIR, writes the answers into its files and opens it in VS Code.
 // Usage: new-project [--profile <name>]
-import { execFile, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// For pnpm project:test of sveltekit-project, without questions, in a clone that is there:
+//        new-project --write <folder> <answers as JSON>
+import { execFile, execFileSync, spawnSync } from 'node:child_process';
+import { randomInt } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { dirname } from 'node:path';
@@ -54,7 +57,7 @@ function run(program, args, cwd) {
 // ---------- The questions ----------
 
 const matches = (pattern, problem) => (text) => (pattern.test(text) ? undefined : problem);
-// The setup writes the texts into code, JSON and HTML, where these would need escaping
+// The texts go into code, JSON and HTML, where these would need escaping
 const checkText = (text) =>
   !text.trim() || /["\\`<>{}$]/.test(text) ? 'Write a text without " \\ ` < > { } $' : undefined;
 
@@ -201,9 +204,161 @@ async function pickProfile(given) {
   }
 }
 
+// ---------- The files ----------
+
+/** This machine's time zone if the language's country has it, else the country's largest */
+function timeZone(language) {
+  const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const line = new RegExp(`^${language.slice(-2)}\\t\\S+\\t(\\S+)`, 'gm');
+  const table = readFileSync('/usr/share/zoneinfo/zone.tab', 'utf8');
+  const zones = [...table.matchAll(line)].map(([, zone]) => zone);
+  return zones.includes(here) || !zones.length ? here : zones[0];
+}
+
+/** Replaces a text in a file, and fails when the template no longer has it */
+function replace(file, from, to) {
+  const text = readFileSync(file, 'utf8');
+  if (!from.test(text)) throw new Error(`${file} doesn't have ${from} any more`);
+  writeFileSync(
+    file,
+    text.replace(from, () => to)
+  );
+}
+
+/** Turns a clone of a template into the project: its names, and nothing of the templates */
+async function writeProject(folder, answers) {
+  process.chdir(folder);
+  const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+  // The templates' own repo would lose its history and its files
+  const isClone =
+    git('branch', '--show-current').startsWith('template/') && !git('branch', '--list', 'base');
+  if (!isClone) stop(`${folder} is not a clone of a template`);
+
+  // docs/ has the plans of the templates, .github/README.md is about them
+  const ours = [
+    '.gitconfig',
+    '.githooks/branches',
+    '.github/README.md',
+    'TODO.md',
+    'docs',
+    'scripts/test.ts'
+  ];
+  for (const path of ours) rmSync(path, { recursive: true });
+  replace('AGENTS.md', /## Branches\n[\s\S]*?(?=## Rules\n)/, '');
+  replace('.githooks/pre-push', /# Keep the templates apart\n.*\n\n/, '');
+  replace('package.json', / *"project:test".*\n/, '');
+  replace('package.json', / && git config include\.path \.\.\/\.gitconfig/, '');
+
+  if (answers.private) {
+    // Only an open source project has the license and takes reports from strangers
+    for (const path of ['LICENSE', 'SECURITY.md']) rmSync(path);
+    replace('CONTRIBUTING.md', /\nNever report a security vulnerability.*\n/, '');
+    replace('CONTRIBUTING.md', /\n## License\n[\s\S]*$/, '');
+  } else {
+    replace('package.json', /"private": true/, '"license": "MIT"');
+  }
+
+  // Not in every template
+  if (!answers.sentry && existsSync('src/lib/server/platform/sentry.ts')) {
+    // opentelemetry: Sentry's, which SvelteKit leaves out of the build
+    execFileSync('pnpm', ['remove', '@sentry/sveltekit', '@opentelemetry/api'], {
+      stdio: ['ignore', 'ignore', 'inherit']
+    });
+    rmSync('src/lib/server/platform/sentry.ts');
+    rmSync('src/instrumentation.server.ts', { force: true });
+    const sentry = [
+      // The section of README.md, of .env.example, of src/env.ts and of the privacy page
+      /^### Sentry\n[\s\S]*?(?=^### )/gm,
+      /^# Sentry\nPUBLIC_SENTRY_DSN.*\n\n/gm,
+      /^ *PUBLIC_SENTRY_DSN: \{\n[\s\S]*?\},\n/gm,
+      /^ *\{#if PUBLIC_SENTRY_DSN\}[\s\S]*?\{\/if\}\n/gm,
+      // The rest is one line each
+      /^ *#.*reports of server errors:\n/gm,
+      /^.*(@sentry\/|SENTRY_DSN|platform\/sentry|start Sentry|SentryHandle|Error reports).*\n/gm
+    ];
+    for (const file of git('grep', '-lI', 'Sentry\\|SENTRY', ':!pnpm-lock.yaml').split('\n')) {
+      if (!existsSync(file)) continue;
+      let text = readFileSync(file, 'utf8').replace('handleErrorWithSentry(logError)', 'logError');
+      for (const part of sentry) text = text.replace(part, '');
+      writeFileSync(file, text);
+    }
+  }
+
+  replace('src/lib/config/locale.ts', /(?<=LOCALE = ')[^']+/, answers.language);
+  replace('src/lib/config/locale.ts', /(?<=CURRENCY = ')[^']+/, answers.currency);
+  replace('src/lib/config/locale.ts', /(?<=TIME_ZONE = ')[^']+/, timeZone(answers.language));
+  replace('src/app.html', /(?<=<html lang=")[^"]+/, answers.language);
+  replace('static/manifest.json', /(?<="lang": ")[^"]+/, answers.language);
+  replace('.github/dependabot.yml', /(?<=timezone: ).+/, timeZone(answers.language));
+  if (!answers.website) {
+    replace('README.md', /\[Sukru Uzel\]\(.*\)/, answers.author);
+    replace('static/humans.txt', /Site: .*\n/, '');
+  }
+
+  // ’ needs no escaping, unlike '
+  const tidy = (text) => text.trim().replaceAll("'", '’');
+  const title = tidy(answers.title);
+  const description = tidy(answers.description);
+  // Phones cut the name under the icon after about 12 characters: the words that fit, or the first one
+  const shortName = /^.{1,12}(?= |$)/.exec(title)?.[0] ?? title.split(' ')[0];
+
+  replace('README.md', /^A SvelteKit app with .*$/m, description);
+  // The longer texts before the ones they contain
+  const texts = [
+    ['Sveltekit Project project', description],
+    ['Sveltekit Project', title],
+    ['"Sveltekit"', `"${shortName}"`],
+    ['suzel/sveltekit-project', `${answers.github}/${answers.name}`],
+    ['sveltekit-project', answers.name],
+    ['https://sukruuzel.com', answers.website],
+    ['sukru.uzel@gmail.com', answers.email],
+    ['Sukru Uzel', answers.author.trim()],
+    // The Cloudflare limiter's, which no other limiter of the account may have
+    ["namespace: '1001'", `namespace: '${randomInt(1, 2 ** 31)}'`]
+  ];
+  for (const file of git('ls-files').split('\n').filter(existsSync)) {
+    const before = readFileSync(file, 'utf8');
+    let after = before;
+    for (const [from, to] of texts) after = after.replaceAll(from, () => to);
+    // The tests and the rules about them stay on example.com, which is nobody's
+    if (!/^\.(claude|vscode)\/|\.(spec|e2e)\.ts$/.test(file)) {
+      after = after.replaceAll('example.com', answers.domain || 'example.com');
+    }
+    if (after !== before) writeFileSync(file, after);
+  }
+  execFileSync('pnpm', ['exec', 'prettier', '--write', '.', '--log-level', 'warn'], {
+    stdio: 'inherit'
+  });
+
+  // A push would go to the templates' repo with the old one
+  rmSync('.git', { recursive: true });
+  git('init', '-q', '-b', 'main');
+  git('config', 'core.hooksPath', '.githooks');
+  if (!(await find('git', 'config', 'user.email'))) {
+    git('config', 'user.name', answers.author);
+    git('config', 'user.email', answers.email);
+  }
+  git('add', '-A');
+  const message = 'chore: initial commit';
+  try {
+    git('commit', '-q', '--no-verify', '-m', message);
+    git('switch', '-q', '-c', 'dev');
+  } catch {
+    p.log.warn(`Git could not commit: git commit -m '${message}' on main, then make dev`);
+  }
+}
+
 // ---------- The answers ----------
 
-const { profile: profileName } = parseArgs({ options: { profile: { type: 'string' } } }).values;
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { profile: { type: 'string' }, write: { type: 'string' } }
+});
+const profileName = values.profile;
+if (values.write) {
+  await writeProject(values.write, JSON.parse(positionals[0]));
+  process.exit();
+}
 if (!PROJECTS_DIR) stop('Set PROJECTS_DIR to the folder of your projects');
 
 p.intro('New project');
@@ -254,15 +409,6 @@ for (const key of ['author', 'email', 'github', 'website', 'language', 'currency
   if (QUESTIONS[key].check(answers[key])) answers[key] = answered(await show(key));
 }
 
-/** This machine's time zone if the language's country has it, else the country's largest */
-function timeZone() {
-  const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const line = new RegExp(`^${answers.language.slice(-2)}\\t\\S+\\t(\\S+)`, 'gm');
-  const table = readFileSync('/usr/share/zoneinfo/zone.tab', 'utf8');
-  const zones = [...table.matchAll(line)].map(([, zone]) => zone);
-  return zones.includes(here) || !zones.length ? here : zones[0];
-}
-
 /** The screen's lines: what each shows, and the questions it asks again */
 function lines() {
   const { host, name, title, description, domain, language, currency, github, sentry } = answers;
@@ -272,7 +418,7 @@ function lines() {
     ['Project name', name, 'name'],
     ['Description', description, 'description'],
     ['Domain', domain || 'none yet', 'domain'],
-    ['Language', `${language}, ${currency}, ${timeZone()}`, 'language', 'currency'],
+    ['Language', `${language}, ${currency}, ${timeZone(language)}`, 'language', 'currency'],
     [
       'Author',
       `${answers.author} <${answers.email}> ${answers.website}`,
@@ -326,18 +472,10 @@ while (true) {
 
 // ---------- The project ----------
 
-const { host, private: isPrivate, sentry, ...texts } = answers;
-texts.domain ||= 'example.com';
-texts['time-zone'] = timeZone();
-const options = [
-  ...Object.entries(texts).map(([key, text]) => `--${key}=${text.trim()}`),
-  isPrivate ? '--private' : '--no-private',
-  sentry ? '--sentry' : '--no-sentry'
-];
-
 const folder = `${PROJECTS_DIR}/${answers.name}`;
-// The setup starts a new history, so the last commit is enough
-run('git', ['clone', '-q', '--depth', '1', '-b', `template/${host}`, REPO, folder]);
+// The project starts a new history, so the last commit is enough
+run('git', ['clone', '-q', '--depth', '1', '-b', `template/${answers.host}`, REPO, folder]);
 run('pnpm', ['install'], folder);
-run('pnpm', ['project:setup', ...options], folder);
+await writeProject(folder, answers);
+p.outro(`Ready. Next, in ${short(folder)}: pnpm project:setup && pnpm dev`);
 run('code', [folder]);

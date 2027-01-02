@@ -25,6 +25,8 @@ scripts/            # zsh and JS scripts
 ## Rules
 
 - Never run `setup.zsh` or any script except `test-vm.zsh` on the host: they change the system.
+  `new-project.js --write` changes only the folder it gets: `pnpm project:test` in
+  `~/Projects/sveltekit-project` runs it, so run that after changing `new-project.js`.
 - Write for macOS only, with zsh and BSD tools, and no GNU flags.
 - Follow `prompts/zsh.md` for zsh scripts.
 - Keep it minimal, with no unrequested options, helpers or abstractions.
