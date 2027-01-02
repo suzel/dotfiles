@@ -89,7 +89,7 @@
       "severity": "off"
     }
   ],
-  "eslint.validate": [ "javascript", "typescript", "svelte" ],
+  "eslint.validate": ["javascript", "typescript", "svelte"],
 
   // Explorer
   "explorer.compactFolders": false,
@@ -202,7 +202,7 @@
   "svelte.plugin.svelte.runesLegacyModeCodeLens.enable": false,
 
   // TailwindCSS
-  "tailwindCSS.experimental.classRegex": [ [ "clsx\\(([^)]*)\\)", "'([^']*)'" ] ],
+  "tailwindCSS.experimental.classRegex": [["clsx\\(([^)]*)\\)", "'([^']*)'"]],
 
   // Tasks
   "task.allowAutomaticTasks": "on",
@@ -223,7 +223,7 @@
   "terminal.integrated.profiles.osx": {
     "zsh": {
       "path": "/opt/homebrew/bin/zsh",
-      "args": [ "-l" ]
+      "args": ["-l"]
     }
   },
   "terminal.integrated.shellIntegration.history": 100,
