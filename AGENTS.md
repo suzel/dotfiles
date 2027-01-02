@@ -13,7 +13,7 @@ The goal is a Mac that is ready after one run, with nothing set by hand.
 setup.zsh           # sets up the Mac
 config/             # tool settings
 prompts/            # agent guides
-scripts/            # zsh scripts
+scripts/            # zsh and JS scripts
 ```
 
 ## Commands

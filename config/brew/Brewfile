@@ -115,6 +115,7 @@ cask "visual-studio-code"
 cask "zed"
 
 # npm Packages
+npm "@clack/prompts"
 npm "@postgrestools/postgrestools"
 npm "@tailwindcss/language-server"
 npm "@vscode/vsce"
