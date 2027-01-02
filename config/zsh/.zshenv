@@ -28,9 +28,6 @@ export HOMEBREW_BUNDLE_FILE="$PROJECTS_DIR/dotfiles/config/brew/Brewfile"
 # pnpm
 export PNPM_CONFIG_UPDATE_NOTIFIER=false
 
-# Hygen
-export HYGEN_TMPLS="$PROJECTS_DIR/_templates"
-
 # GitHub CLI
 export GH_TELEMETRY=false
 
