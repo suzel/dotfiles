@@ -234,6 +234,8 @@
   "window.autoDetectColorScheme": true,
   "window.commandCenter": false,
   "window.density.layout": "compact",
+  "window.title": "${rootName}${separator}${activeEditorMedium}",
+  "window.titleSeparator": " · ",
 
   // Workbench
   "workbench.activityBar.compact": true,
