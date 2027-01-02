@@ -13,6 +13,13 @@ const p = createRequire('/opt/homebrew/lib/node_modules/')('@clack/prompts');
 const REPO = 'https://github.com/suzel/sveltekit-project.git';
 const { PROJECTS_DIR } = process.env;
 
+// What the list shows for each template; a new one shows its branch's name
+const KINDS = {
+  cloudflare: 'App on Cloudflare   accounts and data, no server to manage',
+  node: 'App on my server    accounts and data, with Docker',
+  static: 'Website             pages only, no accounts or database'
+};
+
 function stop(message) {
   p.cancel(message);
   process.exit(1);
@@ -38,7 +45,10 @@ if (!templates.length) stop(`Found no template/* branches in ${REPO}`);
 const { template, name } = await p.group(
   {
     template: () =>
-      p.select({ message: 'Template', options: templates.map((value) => ({ value })) }),
+      p.select({
+        message: 'What kind of project is it?',
+        options: templates.map((value) => ({ value, label: KINDS[value] ?? value }))
+      }),
     name: () =>
       p.text({
         message: `New folder in ${PROJECTS_DIR}`,
